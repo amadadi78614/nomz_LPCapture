@@ -1,5 +1,5 @@
 import DaisyCupFeature from '../components/DaisyCupFeature';
-import NextUpStrip from '../components/NextUpStrip';
+import { Season4Hero } from '../components/Season4Registration';
 import { DAISY_CUP, isUpcoming } from '../config/events';
 import useReveal from '../hooks/useReveal';
 import { Link } from 'react-router-dom';
@@ -12,6 +12,7 @@ export default function HomeV3() {
   useReveal();
   return <main className="hv3 gf-home">
     {isUpcoming(DAISY_CUP) && <DaisyCupFeature/>}
+    <Season4Hero compact/>
     <section className="gf-hero" aria-labelledby="final-title">
       <div className="gf-copy">
         <span className="gf-label">LOWVELD PADEL · LADIES FRANCHISE LEAGUE</span>
@@ -27,7 +28,6 @@ export default function HomeV3() {
         <span>THE CHAMPIONS POSTER ↗</span>
       </a>
     </section>
-    {!isUpcoming(DAISY_CUP) && <NextUpStrip/>}
     <LadiesFinalGallery featuredOnly/>
     <section className="gf-result-section reveal"><div className="hv3-section-heading"><div><span className="hv3-kicker">GRAND FINAL · 22 OCTOBER</span><h2>Every rubber. Every point.</h2></div><Link to="/live">Match Centre →</Link></div><LadiesLatestResult/></section>
     <section className="reveal" aria-label="Kruger Cup 2026" style={{margin:'16px auto 22px',padding:'22px 23px',border:'1px solid #ad8147',borderRadius:18,background:'linear-gradient(105deg,#101722,#271c13)',color:'#ffdb9e',display:'flex',gap:20,alignItems:'center',justifyContent:'space-between',flexWrap:'wrap'}}>

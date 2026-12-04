@@ -83,6 +83,27 @@ Deno.serve(async (req: Request) => {
         is_minor: body.isMinor === true, popia_consent: true, payment_amount_cents: 0,
       };
       recipientEmails = [player.email]; participantNames = [`${player.name} ${player.surname}`];
+    } else if (event === 'mens-franchise-s4') {
+      const p = body.player || {};
+      const player = {
+        name: clean(p.name, 80), surname: clean(p.surname, 80), mobile: clean(p.mobile, 20),
+        email: clean(p.email, 160).toLowerCase(), dateOfBirth: clean(p.dateOfBirth, 10),
+        previousTeam: clean(p.previousTeam, 80), side: clean(p.side, 20), level: clean(p.level, 30),
+        shirtSize: clean(p.shirtSize, 10),
+      };
+      if (player.name.length < 2 || player.surname.length < 2 || !phoneOk(player.mobile) ||
+          !emailOk(player.email) || !/^\d{4}-\d{2}-\d{2}$/.test(player.dateOfBirth) || !player.previousTeam ||
+          !['Left', 'Right', 'Either'].includes(player.side) ||
+          !['Beginner', 'Intermediate', 'Advanced', 'Pro'].includes(player.level) ||
+          body.popiaConsent !== true || body.rulesAccepted !== true) {
+        return reply({ ok: false, error: 'Please complete all required player details correctly.' }, 400, headers);
+      }
+      row = {
+        reference: reference('S4'), event_code: event, registration_type: 'individual', participants: [player],
+        primary_name: `${player.name} ${player.surname}`, primary_email: player.email, primary_mobile: player.mobile,
+        is_minor: body.isMinor === true, popia_consent: true, rules_accepted: true, payment_amount_cents: 0,
+      };
+      recipientEmails = [player.email]; participantNames = [`${player.name} ${player.surname}`];
     } else {
       return reply({ ok: false, error: 'This registration is not open.' }, 400, headers);
     }
@@ -102,10 +123,12 @@ Deno.serve(async (req: Request) => {
     const resendKey = Deno.env.get('RESEND_API_KEY');
     const from = Deno.env.get('LP_CONFIRMATION_FROM');
     if (resendKey && from) {
-      const eventName = event === 'kruger-cup-2026' ? 'Kruger Cup' : 'Ubuntu Series';
+      const eventName = event === 'kruger-cup-2026' ? 'Kruger Cup' : event === 'mens-franchise-s4' ? "Men's Franchise League Season 4" : 'Ubuntu Series';
       const feeLine = event === 'kruger-cup-2026'
         ? '<p><strong>Entry fee:</strong> R800 per pair. Your entry is pending review and payment. Lowveld Padel will confirm the next payment step separately.</p>'
-        : '<p>Your registration has been received and is pending review by Lowveld Padel.</p>';
+        : event === 'mens-franchise-s4'
+          ? '<p>You are in the Season 4 player pool. No payment is due now. Lowveld Padel will confirm the season fee, dates and draft details before the season starts.</p>'
+          : '<p>Your registration has been received and is pending review by Lowveld Padel.</p>';
       const emailResults = await Promise.all(recipientEmails.map(async (to, index) => {
         try {
           const response = await fetch('https://api.resend.com/emails', {

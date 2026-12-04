@@ -15,8 +15,8 @@ export const DEFAULT_META = {
 export const ROUTE_META = {
   '/': DEFAULT_META,
   '/register': {
-    title: 'Registration Centre | Lowveld Padel',
-    description: "Register for Lowveld Padel leagues, cups and events in Mbombela, or register interest in Men's Franchise League Season 4.",
+    title: "Register for Men's Franchise League Season 4 | Lowveld Padel",
+    description: "Season 4 registration is open. Join the player pool for the draft: Men's Franchise League, Mbombela, planned for February/March 2027.",
   },
   '/live': { title: 'Match Centre | Lowveld Padel', description: 'Live scores and latest results from Lowveld Padel leagues and cups.' },
   '/leagues': { title: 'Leagues | Lowveld Padel', description: "Standings, fixtures and results for the Men's Franchise League, Ladies Franchise League and LP Legacy League." },

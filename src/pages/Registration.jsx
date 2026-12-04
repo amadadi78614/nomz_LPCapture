@@ -4,12 +4,17 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { UPCOMING_EVENTS, UpcomingEvent } from '../data/upcomingEvents';
 import { submitRegistration } from '../lib/supabase';
+import { DAISY_CUP, isUpcoming } from '../config/events';
+import Season4Registration from '../components/Season4Registration';
+
+const DAISY_OPEN = isUpcoming(DAISY_CUP);
 
 const TABS = [
-  { id: 'daisy-cup', label: 'Daisy Cup', status: 'open' },
+  { id: 'mens-franchise', label: "Men's Franchise League — Season 4", status: 'open' },
+  { id: 'daisy-cup', label: 'Daisy Cup', status: DAISY_OPEN ? 'open' : 'closed' },
   { id: 'ubuntu', label: 'Ubuntu Series', status: 'open' },
   { id: 'kruger-cup', label: 'Kruger Cup', status: 'closed' },
-  ...UPCOMING_EVENTS.map(event => ({id: event.id, label: event.name, status: 'soon'})),
+  ...UPCOMING_EVENTS.filter(event => event.id !== 'mens-franchise').map(event => ({id: event.id, label: event.name, status: 'soon'})),
   { id: 'ladies-franchise', label: 'Ladies Franchise League', status: 'closed' },
   { id: 'mens-legacy', label: "Men's Legacy League", status: 'closed' },
   { id: 'ladies-legacy', label: 'Ladies Legacy League', status: 'closed' },
@@ -281,7 +286,8 @@ function UbuntuRegistration() {
 export function Registration() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get('event');
-  const tab = TABS.some((item) => item.id === requestedTab) ? requestedTab : 'daisy-cup';
+  const firstOpen = (TABS.find((item) => item.status === 'open') || TABS[0]).id;
+  const tab = TABS.some((item) => item.id === requestedTab) ? requestedTab : firstOpen;
   function setTab(id) {
     const next = new URLSearchParams(searchParams);
     next.set('event', id);
@@ -295,12 +301,14 @@ export function Registration() {
         <span className="chip">Lowveld Padel</span>
         <h1 className="display" style={{ marginBottom: 8 }}>Registration Centre</h1>
         <p className="muted" style={{ fontSize: 13, lineHeight: 1.6, maxWidth: 700 }}>
-          Daisy Cup: 28 November 2026 at Padel 24. R800 per pair, limited to 24 pairs. Register both players and proceed to payment. Ubuntu remains a separate expression of interest.
+          {DAISY_OPEN
+            ? 'Daisy Cup: 28 November 2026 at Padel 24. R800 per pair, limited to 24 pairs. Register both players and proceed to payment. Ubuntu remains a separate expression of interest.'
+            : "Men's Franchise League Season 4 registration is open. Choose an event below; events marked SOON are still confirming dates."}
         </p>
       </div>
 
       <p><Link to="/shop">LP apparel &amp; padel gear — shop coming soon →</Link></p>
-      {tab !== 'daisy-cup' && <EventBookings/>}
+      {tab !== 'daisy-cup' && tab !== 'mens-franchise' && <EventBookings/>}
       <div className="registration-tabs" role="tablist" aria-label="Lowveld Padel registrations">
         {TABS.map((item) => (
           <button key={item.id} type="button" role="tab" aria-selected={tab === item.id}
@@ -313,7 +321,8 @@ export function Registration() {
 
       <div style={{ marginTop: 20 }}>
         {tab === 'kruger-cup' && active?.status === 'open' && <KrugerCupRegistration />}
-        {tab === 'daisy-cup' && <><DaisyCupFeature/><EventBookings eventSlug="daisy-cup-2026" directCheckout/></>}
+        {tab === 'daisy-cup' && DAISY_OPEN && <><DaisyCupFeature/><EventBookings eventSlug="daisy-cup-2026" directCheckout/></>}
+        {tab === 'mens-franchise' && <Season4Registration />}
         {tab === 'ubuntu' && <UbuntuRegistration />}
         {active?.status === 'soon' && <UpcomingEvent event={UPCOMING_EVENTS.find(event => event.id === tab)} />}
         {active?.status === 'closed' && <ClosedRegistration name={active?.label} />}
@@ -354,6 +363,7 @@ export function Registration() {
         .registration-message.is-error{border:1px solid rgba(255,92,92,.45);background:rgba(255,92,92,.09);color:#ffd0d0}
         .registration-message strong{color:var(--gold);letter-spacing:.06em}
         @media(max-width:850px){.registration-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:650px){.registration-tabs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.registration-tabs button{flex:0 0 auto;width:auto!important;scroll-snap-align:start;white-space:nowrap}}
         @media(max-width:850px){.registration-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:650px){.grid.cols-2{grid-template-columns:1fr!important}.registration-tabs{grid-template-columns:1fr}.registration-tabs button{min-width:0;width:100%}.registration-hero,.payment-panel{display:grid}.kruger-price{text-align:left}.registration-facts{grid-template-columns:1fr}.payment-panel .btn{width:100%}}
       `}</style>

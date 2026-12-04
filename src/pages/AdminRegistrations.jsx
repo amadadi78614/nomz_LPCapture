@@ -4,7 +4,7 @@ import RegistrationEditor from '../components/RegistrationEditor';
 import { useEffect, useMemo, useState } from 'react';
 import { adminSignIn, adminSignOut, getAdminSession, hasAdminAccess, listRegistrations, updateRegistration, trashRegistration, permanentlyDeleteRegistration } from '../lib/supabase';
 
-const EVENTS = { 'kruger-cup-2026': 'Kruger Cup', 'ubuntu-challenge-01': 'Ubuntu Series' };
+const EVENTS = { 'mens-franchise-s4': "Men's League S4", 'kruger-cup-2026': 'Kruger Cup', 'ubuntu-challenge-01': 'Ubuntu Series' };
 const ENTRY_STATUSES = ['pending_review', 'approved', 'waitlisted', 'declined', 'cancelled'];
 const PAYMENT_STATUSES = ['pending', 'proof_uploaded', 'paid', 'failed', 'refunded', 'waived'];
 const label = (value) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -94,14 +94,14 @@ export default function AdminRegistrations() {
   return <main className="page"><header className="reg-admin-head"><div><span className="chip">Private dashboard</span><h1 className="display">Registrations</h1><p className="muted">View event entries and verify payments.</p></div><div className="reg-admin-actions"><button className="btn secondary" onClick={refresh} disabled={loading || Boolean(editingId)}>Refresh</button><button className="btn secondary" onClick={signOut} disabled={Boolean(editingId)}>Sign out</button></div></header>
     <nav aria-label="Administration" style={{display:'flex',gap:12,margin:'20px 0'}}><Link className="btn" aria-current="page" to="/admin/registrations">Registrations</Link><Link className="btn secondary" to="/admin/orders">Orders</Link></nav>
     <AdminOrders registrations/>
-    <h2>Ubuntu Series & Kruger Cup registrations</h2>
+    <h2>Player and event registrations</h2>
     {notice && <p role="status">{notice}</p>}
     <div className="reg-admin-metrics"><div className="card"><small>Total entries</small><b>{totals.all}</b></div><div className="card"><small>Awaiting review</small><b>{totals.pending}</b></div><div className="card"><small>Marked paid</small><b>{totals.paid}</b></div></div>
-    <nav className="reg-admin-filters">{[['all','Ubuntu & Kruger Cup'],...Object.entries(EVENTS).map(([id,name])=>[id,name])].map(([id,name])=><button key={id} className={filter===id?'active':''} disabled={Boolean(editingId)} onClick={()=>setFilter(id)}>{name}</button>)}<button className={showTrash ? 'active' : ''} disabled={Boolean(editingId)} onClick={()=>setShowTrash(!showTrash)}>{showTrash ? 'Back to active entries' : 'View trash'}</button></nav>
+    <nav className="reg-admin-filters">{[['all','All events'],...Object.entries(EVENTS).map(([id,name])=>[id,name])].map(([id,name])=><button key={id} className={filter===id?'active':''} disabled={Boolean(editingId)} onClick={()=>setFilter(id)}>{name}</button>)}<button className={showTrash ? 'active' : ''} disabled={Boolean(editingId)} onClick={()=>setShowTrash(!showTrash)}>{showTrash ? 'Back to active entries' : 'View trash'}</button></nav>
     {error && <p className="reg-admin-error" role="alert">{error}</p>}
     {loading ? <div className="card reg-admin-empty">Loading registrations…</div> : shown.length === 0 ? <div className="card reg-admin-empty">No registrations to show yet.</div> : <section className="reg-admin-list">{shown.map((row)=><article className="card reg-admin-row" key={row.id}>
       <div className="reg-admin-reference"><b>{row.reference}</b><span>{EVENTS[row.event_code] || row.event_code}</span><small>{new Date(row.submitted_at).toLocaleString('en-ZA')}</small></div>
-      <div className="reg-admin-player"><b>{row.pair_name || row.primary_name}</b>{(row.participants || []).map((person,index)=><span key={index}>{[person.name,person.surname].filter(Boolean).join(' ')} · {person.mobile}{person.email ? ` · ${person.email}` : ''}</span>)}</div>
+      <div className="reg-admin-player"><b>{row.pair_name || row.primary_name}</b>{(row.participants || []).map((person,index)=><span key={index}>{[person.name,person.surname].filter(Boolean).join(' ')} · {person.mobile}{person.email ? ` · ${person.email}` : ''}{person.side ? ` · ${person.side} side` : ''}{person.level ? ` · ${person.level}` : ''}{person.previousTeam ? ` · ex ${person.previousTeam}` : ''}{person.shirtSize ? ` · ${person.shirtSize}` : ''}</span>)}</div>
       <div className="reg-admin-detail"><span>{row.division ? label(row.division) : row.is_minor ? 'Junior' : 'Individual'}</span><b>{row.payment_amount_cents ? `R${(row.payment_amount_cents / 100).toFixed(0)}` : 'No fee'}</b><small>Email: {label(row.confirmation_email_status || 'not_sent')}</small></div>
       <label>Entry status<select disabled={Boolean(savingId) || Boolean(editingId) || Boolean(row.deleted_at)} value={row.registration_status} onChange={(e)=>changeStatus(row.id,'registration_status',e.target.value)}>{ENTRY_STATUSES.map((v)=><option value={v} key={v}>{label(v)}</option>)}</select></label>
       <label>Payment status<select disabled={Boolean(savingId) || Boolean(editingId) || Boolean(row.deleted_at)} value={row.payment_status} onChange={(e)=>changeStatus(row.id,'payment_status',e.target.value)}>{PAYMENT_STATUSES.map((v)=><option value={v} key={v}>{label(v)}</option>)}</select></label>

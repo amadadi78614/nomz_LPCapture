@@ -1,28 +1,35 @@
-import {CartCount} from '../commerce/store';
-import { NavLink } from 'react-router-dom';
+import { CartCount } from '../commerce/store';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import { FIXTURES } from '../data/seed';
 
+// Main links shown in the top bar. Everything else sits under "More".
 const DESKTOP_NAV = [
   ['/', 'Home'],
   ['/live', 'Match Centre'],
   ['/leagues', 'Leagues'],
-  ['/360-super-cup', 'Super Cup'],
   ['/players', 'Players'],
-  ['/all-time-rankings', 'All-Time'],
+  ['/news', 'News'],
+  ['/shop', 'Shop'],
+];
+
+const MORE_NAV = [
+  ['/360-super-cup', 'Super Cup'],
+  ['/kruger-cup-2026', 'Kruger Cup 2026'],
+  ['/all-time-rankings', 'All-Time Rankings'],
+  ['/rankings', 'LP Ratings'],
   ['/tv', 'Lowveld TV'],
   ['/gallery', 'Photo Gallery'],
-  ['/news', 'News'],
-  ['/register', 'Register'],
-  ['/shop', 'Shop'],
-  ['/cart', <CartCount/>],
-  ['/privacy', 'POPIA'],
+  ['/hall-of-fame', 'Hall of Fame'],
+  ['/rivalries', 'Rivalries'],
+  ['/sponsors', 'Sponsors'],
+  ['/privacy', 'Privacy & POPIA'],
 ];
 
 const MOBILE_NAV = [
   ['/', '⌂', 'Home'],
   ['/live', '●', 'Matches'],
   ['/leagues', '≡', 'Leagues'],
-  ['/gallery', '▧', 'Gallery'],
   ['/cart', '▣', 'Cart'],
   ['/more', '⋯', 'More'],
 ];
@@ -31,24 +38,72 @@ function navClass({ isActive }) {
   return isActive ? 'active' : undefined;
 }
 
+function MoreMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  const inMore = MORE_NAV.some(([to]) => pathname === to);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="nav-more" ref={ref}>
+      <button type="button" className={`nav-more-btn${inMore ? ' active' : ''}`} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)}>
+        More <span aria-hidden="true">▾</span>
+      </button>
+      <div className={`nav-more-panel${open ? ' open' : ''}`} role="menu" hidden={!open}>
+        {MORE_NAV.map(([to, label]) => (
+          <NavLink key={to} to={to} role="menuitem" className={navClass}>{label}</NavLink>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function TopBar() {
   return (
     <header style={{ background: 'rgba(7,10,19,0.97)', borderBottom: '1px solid var(--line)', backdropFilter: 'blur(12px)', position: 'sticky', top: 'var(--ticker-h)', zIndex: 40 }}>
+      <a href="#main" className="skip-link">Skip to content</a>
       <div className="topbar">
         <NavLink to="/" end className="row" style={{ gap: 10 }}>
           <img src="/brand/lp-mark.png" alt="Lowveld Padel" style={{ borderRadius: '50%' }} />
           <span className="wordmark">Lowveld Padel</span>
         </NavLink>
-        <nav style={{flexWrap:'wrap',justifyContent:'flex-end'}}>
-          <a href="/kruger-cup-2026" style={{color:'var(--gold)',fontWeight:800}}>🏆 Kruger Cup</a>
-          <a href="/play/" style={{color:'var(--gold)',fontWeight:800}}>🎮 Play</a>
+        <nav className="topnav" aria-label="Main navigation">
           {DESKTOP_NAV.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className={navClass} style={to === '/register' ? { color: 'var(--gold)', fontWeight: 800 } : undefined}>
-              {label}
-            </NavLink>
+            <NavLink key={to} to={to} end={to === '/'} className={navClass}>{label}</NavLink>
           ))}
+          <MoreMenu />
+          <a href="/play/" className="nav-accent">🎮 Play</a>
+          <NavLink to="/register" className={({ isActive }) => `nav-cta${isActive ? ' active' : ''}`}>Register</NavLink>
+          <NavLink to="/cart" className={navClass} aria-label="Cart"><CartCount /></NavLink>
         </nav>
       </div>
+      <style>{`
+        .topnav{align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+        .topnav .nav-accent{color:var(--gold);font-weight:800}
+        .topnav .nav-cta,.topnav .nav-cta.active,.topnav .nav-cta:hover{color:#111!important;background:var(--gold)!important;font-weight:800;border-radius:999px;padding:7px 13px}
+        .nav-more{position:relative}
+        .nav-more-btn{background:none;border:0;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:8px 12px;border-radius:8px;color:var(--muted)}
+        .nav-more-btn:hover,.nav-more-btn.active,.nav-more-btn[aria-expanded="true"]{color:var(--text);background:rgba(255,255,255,.05)}
+        .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:grid;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#0d1322;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:top right;opacity:0;transform:scale(.97) translateY(-4px);transition:opacity .16s ease-out,transform .16s ease-out}
+        .nav-more-panel.open{opacity:1;transform:none}
+        .nav-more-panel a{display:block;padding:9px 11px;border-radius:9px;white-space:nowrap}
+        .nav-more-panel a:hover,.nav-more-panel a.active{background:rgba(255,255,255,.06)}
+        .nav-more-panel a.active::after,.topnav .nav-cta::after{display:none}
+        @media (prefers-reduced-motion: reduce){.nav-more-panel{transition:none}}
+      `}</style>
     </header>
   );
 }
@@ -59,13 +114,19 @@ export function BottomNav() {
     <>
       {liveCount > 0 && (
         <NavLink to="/live" className="sticky-live" aria-label="Live matches">
-          <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#fff', animation: 'pulse 1.2s infinite' }} />
+          <span className="live-dot" style={{ background: '#fff' }} />
           {liveCount} Live
         </NavLink>
       )}
-      <nav className="bottomnav" aria-label="Primary navigation" style={{gridTemplateColumns:`repeat(${MOBILE_NAV.length + 1}, minmax(0, 1fr))`}}>
-        <a href="/kruger-cup-2026" style={{color:'var(--gold)'}}><span className="ico" aria-hidden="true">🏆</span>Kruger Cup</a>
-        {MOBILE_NAV.map(([to, icon, label]) => (
+      <nav className="bottomnav" aria-label="Primary navigation" style={{ gridTemplateColumns: `repeat(${MOBILE_NAV.length + 1}, minmax(0, 1fr))` }}>
+        {MOBILE_NAV.slice(0, 3).map(([to, icon, label]) => (
+          <NavLink key={to} to={to} end={to === '/'} className={navClass}>
+            <span className="ico" aria-hidden="true">{icon}</span>
+            {label}
+          </NavLink>
+        ))}
+        <a href="/play/" style={{ color: 'var(--gold)' }}><span className="ico" aria-hidden="true">🎮</span>Play</a>
+        {MOBILE_NAV.slice(3).map(([to, icon, label]) => (
           <NavLink key={to} to={to} end={to === '/'} className={navClass}>
             <span className="ico" aria-hidden="true">{icon}</span>
             {label}

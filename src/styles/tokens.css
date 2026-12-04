@@ -15,7 +15,7 @@
   /* Text */
   --text: #edf0f7;
   --muted: #8a93ac;
-  --faint: #5b6480;
+  --faint: #7a83a0;   /* raised from #5b6480 to meet 4.5:1 contrast */
 
   /* Brand */
   --live: #ff4d2e;         /* lowveld sunset — LIVE state only */

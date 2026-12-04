@@ -1,0 +1,87 @@
+/* Men's Franchise League Season 4 */
+.s4-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: clamp(22px, 4vw, 40px);
+  margin: 18px 0;
+  border: 1px solid rgba(230, 185, 77, 0.45);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(230, 185, 77, 0.22), transparent 55%),
+    radial-gradient(ellipse at 10% 110%, rgba(255, 77, 46, 0.18), transparent 50%),
+    linear-gradient(135deg, #0f1628, #0a0e1a);
+}
+.s4-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  animation: s4-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes s4-sweep {
+  0%, 60% { transform: translateX(0); }
+  100% { transform: translateX(380%); }
+}
+.s4-kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: #ff8a73; }
+.s4-hero h2 {
+  margin: 12px 0 10px;
+  font-family: var(--display);
+  font-size: clamp(30px, 5.4vw, 64px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  animation: s4-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.s4-hero h2 em { font-style: normal; color: var(--gold); }
+@keyframes s4-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.s4-sub { margin: 0 0 18px; color: #d6dbe7; font-size: clamp(14px, 1.6vw, 17px); }
+.s4-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.s4-stats div { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+.s4-stats b { font-family: var(--display); font-size: 22px; color: var(--gold); }
+.s4-stats span { font-size: 11px; color: var(--muted); }
+.s4-hero-mark { display: grid; place-items: center; }
+.s4-hero-mark span {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(90px, 15vw, 190px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(230, 185, 77, 0.75);
+  text-shadow: 0 0 40px rgba(230, 185, 77, 0.25);
+  animation: s4-float 6s ease-in-out infinite;
+}
+@keyframes s4-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.btn.s4-cta, .s4-cta { display: inline-block; margin-top: 18px; background: var(--gold); color: #111 !important; font-weight: 800; border: 0; }
+.s4-cta:disabled { opacity: 0.55; cursor: not-allowed; }
+.s4-hero-compact { margin: 18px 0 22px; }
+
+.s4-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; margin: 0 0 18px; }
+.s4-facts div { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.s4-facts b { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.s4-facts span { font-size: 13px; line-height: 1.5; color: var(--text); }
+
+.s4-form { padding: 22px; border-top: 3px solid var(--gold); }
+.s4-form h3 { margin: 0 0 16px; }
+.s4-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.s4-field { display: grid; gap: 7px; font-size: 12px; font-weight: 700; }
+.s4-check { display: flex; gap: 11px; align-items: flex-start; margin-top: 18px; font-size: 12px; line-height: 1.6; }
+.s4-check input { margin-top: 4px; }
+.s4-note { margin-top: 18px; padding: 14px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; }
+.s4-note p { font-size: 12px; margin: 4px 0 0; }
+.s4-error { color: #ff8a8a; margin: 14px 0 0; }
+.s4-done { padding: 26px; border-top: 3px solid var(--win, #34d399); }
+.s4-ref { font-size: 20px; color: var(--gold); letter-spacing: 0.04em; }
+
+@media (max-width: 720px) {
+  .s4-hero { grid-template-columns: 1fr; }
+  .s4-hero-mark { display: none; }
+  .s4-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s4-hero::before, .s4-hero h2, .s4-hero-mark span { animation: none; }
+}

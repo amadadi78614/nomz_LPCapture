@@ -1,0 +1,142 @@
+/* Site-wide motion and polish.
+   Rules: only opacity and transform move; entrances 280–420ms ease-out;
+   presses 120ms; everything stops for prefers-reduced-motion. */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* --card and --panel were used across the site but never defined */
+  --card: var(--surface);
+  --panel: var(--surface-2);
+}
+
+/* Scroll reveal (see hooks/useReveal.js) */
+.reveal-on .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s var(--ease-out), transform 0.42s var(--ease-out);
+}
+.reveal-on .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards inside a revealed section arrive one after another */
+.reveal-on .reveal .hv3-destination,
+.reveal-on .reveal .next-up-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
+}
+.reveal-on .reveal.is-in .hv3-destination,
+.reveal-on .reveal.is-in .next-up-card {
+  opacity: 1;
+  transform: none;
+}
+.reveal-on .reveal.is-in .hv3-destination:nth-child(2),
+.reveal-on .reveal.is-in .next-up-card:nth-child(2) { transition-delay: 70ms; }
+.reveal-on .reveal.is-in .hv3-destination:nth-child(3),
+.reveal-on .reveal.is-in .next-up-card:nth-child(3) { transition-delay: 130ms; }
+
+/* Press feedback on buttons, links styled as buttons, and cards */
+.btn,
+.press,
+.hv3-primary,
+.registration-tabs button,
+.bottomnav a,
+.nav-more-btn {
+  transition: transform 0.12s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.btn:active,
+.press:active,
+.hv3-primary:active,
+.registration-tabs button:active,
+.bottomnav a:active,
+.nav-more-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .press:hover { transform: translateY(-2px); }
+  .press:hover:active { transform: scale(0.97); }
+}
+
+/* Live indicator: a soft ring that grows and fades */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b4f;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: live-ring 1.6s ease-out infinite;
+}
+@keyframes live-ring {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* Numbers that count up (see components/CountUp.jsx) */
+.count-up { font-variant-numeric: tabular-nums; }
+
+/* Coming next strip on the home page */
+.next-up {
+  margin: 18px 0 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 18px;
+  background: var(--card);
+}
+.next-up-head h2 { margin: 6px 0 14px; font-family: var(--display); font-size: clamp(22px, 3.4vw, 32px); }
+.next-up-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.next-up-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+}
+.next-up-card span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.next-up-card em { font-style: normal; font-weight: 800; color: var(--gold); font-size: 13px; }
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on .reveal,
+  .reveal-on .reveal .hv3-destination,
+  .reveal-on .reveal .next-up-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn, .press, .hv3-primary, .registration-tabs button, .bottomnav a, .nav-more-btn { transition: none; }
+  .btn:active, .press:active, .hv3-primary:active, .registration-tabs button:active, .bottomnav a:active, .nav-more-btn:active,
+  .press:hover { transform: none; }
+  .live-dot::after { animation: none; }
+}
+
+/* Feel native on phones (mobile-native skill) */
+a, button, [role="tab"], summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bottomnav a, .btn, .registration-tabs button, .nav-more-btn { -webkit-user-select: none; user-select: none; }

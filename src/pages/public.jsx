@@ -12,6 +12,7 @@ import { communityLinks } from '../config/communityLinks';
 import { useLiveMatch } from '../hooks/useLiveMatch';
 import { displayPoints } from '../lib/scoringEngine';
 import { tier } from '../lib/lpRating';
+import { CountUp, GrowBar } from '../components/CountUp';
 import {
   LiveScoreCard, ResultCard, FixtureRow, StandingsTable, SponsorRail, SectionHead, ComingSoon,
 } from '../components/ui';
@@ -1491,7 +1492,7 @@ export function PlayerProfile() {
             </div>
             <h1 className="display" style={{ margin: '2px 0 6px', fontSize: 'clamp(20px,5vw,28px)' }}>{p.name}</h1>
             <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--display)', fontSize: 22, color: 'var(--gold)' }}>LP {p.lp_rating}</span>
+              <span style={{ fontFamily: 'var(--display)', fontSize: 22, color: 'var(--gold)' }}>LP <CountUp key={p.id} value={p.lp_rating} /></span>
               <span className="muted" style={{ fontSize: 13 }}>{p.stats.wins}W – {p.stats.losses}L</span>
               <span style={{ color: 'var(--gold)', fontSize: 13 }}>★ {p.stats.mvp_points} MVP</span>
             </div>
@@ -1561,9 +1562,7 @@ export function PlayerProfile() {
                 <span className="muted">{label}</span>
                 <b style={{ color: 'var(--gold)' }}>{display}</b>
               </div>
-              <div style={{ height: 4, background: 'var(--line)', borderRadius: 2, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${Math.min(100, Math.max(0, (val / max) * 100))}%`, background: 'var(--gold)', borderRadius: 2, transition: 'width .4s' }} />
-              </div>
+              <GrowBar pct={(val / max) * 100} />
             </div>
           ))}
         </div>
@@ -2144,18 +2143,18 @@ export function More() {
     ['360 Super Cup', '/360-super-cup'], ['Legacy League', '/legacy-league'], ['Predictor', '/predictor'], ['Lowveld TV', '/tv'], ['Photo Gallery', '/gallery'],
     ['Rivalries', '/rivalries'], ['Hall of Fame', '/hall-of-fame'], ['Draft & Auction', '/draft'], ['Dynasty Tracker', '/dynasty'],
     ['Fan Zone', '/fan-zone'], ['Community', '/community'], ['Sports Hub', '/sports-hub'], ['Rankings', '/rankings'],
-    ['Franchises', '/franchises'], ['News Centre', '/news'], ['Sponsors', '/sponsors'],
-    ['Captain Dashboard', '/captain'], ['Commissioner', '/commissioner'], ['Umpire Console', '/admin'], ['Sponsor Analytics', '/sponsor-analytics'],
+    ['Franchises', '/franchises'], ['Players', '/players'], ['All-Time Rankings', '/all-time-rankings'], ['Kruger Cup 2026', '/kruger-cup-2026'],
+    ['News Centre', '/news'], ['Sponsors', '/sponsors'], ['Privacy & POPIA', '/privacy'],
   ];
   return (
     <div className="page">
       <h1 className="display">More</h1>
       <a href="/play/" className="card row spread mt" style={{ background: 'linear-gradient(130deg,#f1b654,#e4c084)', color: '#131820', textDecoration: 'none' }}>
-        <span><b>🎮 Play Padel Doubles 3D</b><br /><span style={{ fontSize: 13 }}>Our free padel game. Play in your browser or install it on your phone.</span></span><span>→</span>
+        <span><b>🎮 PlayPadel</b><br /><span style={{ fontSize: 13 }}>Our free padel game. Play in your browser or install it on your phone.</span></span><span>→</span>
       </a>
       <div className="grid cols-2 mt">
         {items.map(([l, to]) => (
-          <Link key={to} to={to} className="card row spread"><b>{l}</b><span className="muted">→</span></Link>
+          <Link key={to} to={to} className="card row spread press"><b>{l}</b><span className="muted">→</span></Link>
         ))}
       </div>
     </div>

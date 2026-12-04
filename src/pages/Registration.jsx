@@ -4,9 +4,12 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { UPCOMING_EVENTS, UpcomingEvent } from '../data/upcomingEvents';
 import { submitRegistration } from '../lib/supabase';
+import { DAISY_CUP, isUpcoming } from '../config/events';
+
+const DAISY_OPEN = isUpcoming(DAISY_CUP);
 
 const TABS = [
-  { id: 'daisy-cup', label: 'Daisy Cup', status: 'open' },
+  { id: 'daisy-cup', label: 'Daisy Cup', status: DAISY_OPEN ? 'open' : 'closed' },
   { id: 'ubuntu', label: 'Ubuntu Series', status: 'open' },
   { id: 'kruger-cup', label: 'Kruger Cup', status: 'closed' },
   ...UPCOMING_EVENTS.map(event => ({id: event.id, label: event.name, status: 'soon'})),
@@ -281,7 +284,8 @@ function UbuntuRegistration() {
 export function Registration() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get('event');
-  const tab = TABS.some((item) => item.id === requestedTab) ? requestedTab : 'daisy-cup';
+  const firstOpen = (TABS.find((item) => item.status === 'open') || TABS[0]).id;
+  const tab = TABS.some((item) => item.id === requestedTab) ? requestedTab : firstOpen;
   function setTab(id) {
     const next = new URLSearchParams(searchParams);
     next.set('event', id);
@@ -295,7 +299,9 @@ export function Registration() {
         <span className="chip">Lowveld Padel</span>
         <h1 className="display" style={{ marginBottom: 8 }}>Registration Centre</h1>
         <p className="muted" style={{ fontSize: 13, lineHeight: 1.6, maxWidth: 700 }}>
-          Daisy Cup: 28 November 2026 at Padel 24. R800 per pair, limited to 24 pairs. Register both players and proceed to payment. Ubuntu remains a separate expression of interest.
+          {DAISY_OPEN
+            ? 'Daisy Cup: 28 November 2026 at Padel 24. R800 per pair, limited to 24 pairs. Register both players and proceed to payment. Ubuntu remains a separate expression of interest.'
+            : 'Choose an event below. Open events take entries now; events marked SOON are taking expressions of interest while dates are confirmed.'}
         </p>
       </div>
 
@@ -313,7 +319,7 @@ export function Registration() {
 
       <div style={{ marginTop: 20 }}>
         {tab === 'kruger-cup' && active?.status === 'open' && <KrugerCupRegistration />}
-        {tab === 'daisy-cup' && <><DaisyCupFeature/><EventBookings eventSlug="daisy-cup-2026" directCheckout/></>}
+        {tab === 'daisy-cup' && DAISY_OPEN && <><DaisyCupFeature/><EventBookings eventSlug="daisy-cup-2026" directCheckout/></>}
         {tab === 'ubuntu' && <UbuntuRegistration />}
         {active?.status === 'soon' && <UpcomingEvent event={UPCOMING_EVENTS.find(event => event.id === tab)} />}
         {active?.status === 'closed' && <ClosedRegistration name={active?.label} />}

@@ -4,8 +4,8 @@
   "description": "Live scores, standings and stats from the Lowveld Padel Franchise League.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F1C",
-  "theme_color": "#0B0F1C",
+  "background_color": "#0C1B2B",
+  "theme_color": "#0C1B2B",
   "icons": [
     {
       "src": "/favicon.png",

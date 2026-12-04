@@ -1,0 +1,83 @@
+/* Summer theme — warm sunshine gold, pool turquoise and sunset coral on a deep
+   ocean-twilight base. Loaded last so it overrides tokens.css and global.css.
+   Contrast checked: text 15.9:1, muted 7.0:1, faint 5.7:1 on the page background. */
+
+:root {
+  --ink: #0c1b2b;          /* deep ocean twilight */
+  --surface: #132a3f;      /* card */
+  --surface-2: #1b3753;    /* raised card / hover */
+  --line: rgba(255, 236, 200, 0.10);
+  --line-strong: rgba(255, 236, 200, 0.20);
+
+  --text: #f2f5f7;
+  --muted: #93a6b8;
+  --faint: #8296aa;
+
+  --live: #e14a2b;         /* sunset coral — LIVE */
+  --court: #2dd4bf;        /* pool turquoise — links, actions */
+  --gold: #ffc23d;         /* summer sun */
+  --win: #34d399;
+  --loss: #ff6b6b;
+
+  --sun-glow: rgba(255, 176, 59, 0.16);
+  --sea-glow: rgba(45, 212, 191, 0.10);
+  --summer-grad: linear-gradient(120deg, #ffc23d 0%, #ff8a4c 55%, #ff5e7e 100%);
+}
+
+/* Warm sun in the top corner, cool sea light at the bottom */
+body {
+  background:
+    radial-gradient(1100px 600px at 100% -5%, var(--sun-glow), transparent 60%),
+    radial-gradient(900px 600px at -10% 105%, var(--sea-glow), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+}
+
+/* Bars: ocean glass instead of night navy */
+.ticker { background: #0a1724; }
+.shell > header { background: rgba(10, 24, 38, 0.94) !important; }
+.bottomnav { background: rgba(10, 24, 38, 0.94); }
+.nav-more-panel { background: #102538 !important; }
+
+/* Turquoise and coral fills take dark text so labels stay readable */
+.btn, .btn.court, .tabbar button.on, .bottomnav a.active .ico { color: #06231f; }
+.btn.ghost { color: var(--text); }
+.btn.live { color: #fff; }
+.btn.gold, .hv3-primary { color: #2a1704; }
+
+/* Sunshine gradient on the main calls to action */
+.btn.gold,
+.hv3-primary,
+.topnav .nav-cta,
+.topnav .nav-cta.active,
+.btn.s4-cta,
+.s4-cta {
+  background: var(--summer-grad) !important;
+  color: #2a1203 !important;
+  box-shadow: 0 6px 22px rgba(255, 138, 76, 0.28);
+}
+
+/* Season 4 hero: sunset over the court */
+.s4-hero {
+  border-color: rgba(255, 194, 61, 0.5);
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(255, 194, 61, 0.30), transparent 55%),
+    radial-gradient(ellipse at 10% 110%, rgba(255, 94, 126, 0.22), transparent 55%),
+    linear-gradient(135deg, #12304a, #0c1b2b);
+}
+.s4-kicker { color: #ff9b73; }
+.s4-hero h2 em {
+  background: var(--summer-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.s4-hero-mark span { -webkit-text-stroke-color: rgba(255, 194, 61, 0.8); text-shadow: 0 0 46px rgba(255, 138, 76, 0.35); }
+
+/* Cards pick up a faint warm edge on hover */
+@media (hover: hover) {
+  .card:hover, .hv3-destination:hover, .next-up-card:hover { border-color: rgba(255, 194, 61, 0.35); }
+}
+
+/* Links and active nav */
+.topbar nav a.active, .topbar nav a:hover { background: rgba(45, 212, 191, 0.10); }

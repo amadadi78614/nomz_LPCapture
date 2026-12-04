@@ -46,7 +46,7 @@ const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj
 function renderFallback(meta) {
   const heading = meta.title.replace(/\s*\|\s*Lowveld Padel$/, '').replace(/ — Live$/, '');
   const links = KEY_LINKS.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('');
-  return `<div id="root"><main style="max-width:760px;margin:40px auto;padding:0 18px;font-family:system-ui,sans-serif;color:#e8ecf4;line-height:1.6"><h1>${esc(heading)}</h1><p>${esc(meta.description)}</p><nav aria-label="Lowveld Padel"><ul>${links}</ul></nav></main></div>`;
+  return `<div id="root"><main style="max-width:760px;margin:40px auto;padding:0 18px;font-family:system-ui,sans-serif;color:#f2f5f7;line-height:1.6"><h1>${esc(heading)}</h1><p>${esc(meta.description)}</p><nav aria-label="Lowveld Padel"><ul>${links}</ul></nav></main></div>`;
 }
 
 // Put a route's title, description and share tags into the built HTML.

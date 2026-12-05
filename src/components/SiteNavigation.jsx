@@ -14,6 +14,7 @@ const DESKTOP_NAV = [
 ];
 
 const MORE_NAV = [
+  ['/wrap-2026', '2026 Wrap'],
   ['/360-super-cup', 'Super Cup'],
   ['/kruger-cup-2026', 'Kruger Cup 2026'],
   ['/all-time-rankings', 'All-Time Rankings'],

@@ -25,6 +25,7 @@ export const ROUTE_META = {
   '/players': { title: 'Players | Lowveld Padel', description: 'Player profiles, ratings and match records.' },
   '/franchises': { title: 'Franchises | Lowveld Padel', description: 'Every Lowveld Padel franchise, squad and season record.' },
   '/gallery': { title: 'Photo Gallery | Lowveld Padel', description: 'Photos from Lowveld Padel finals nights and events.' },
+  '/wrap-2026': { title: '2026 Wrap | Lowveld Padel', description: 'The 2026 champions: Desert Falcons and Backhand Blossoms win their first titles, Kruger Cup, Legacy League and Daisy Cup winners.' },
   '/kruger-cup-2026': { title: 'Kruger Cup 2026 | Lowveld Padel', description: 'Winners, standout pairs and highlights from the Kruger Cup, 10 October 2026 at Padel 24.' },
   '/360-super-cup': { title: '360 Super Cup | Lowveld Padel', description: 'Lowveld finished third nationally at the 360 Super Cup: 20 matches, 10 wins, 28 points.' },
   '/news': { title: 'News | Lowveld Padel', description: 'News from Lowveld Padel leagues, franchises and events.' },

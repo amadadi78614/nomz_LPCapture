@@ -9,7 +9,7 @@ function TickerItems() {
   if (live.length) return <>{live.map((f) => <LiveTickerItem key={f.id} fixture={f} />)}</>;
   return <>
     <Link to="/360-super-cup" className="ticker-item"><b>SUPER CUP</b> Lowveld Padel · 3rd nationally</Link>
-    <Link to="/leagues?league=legacy" className="ticker-item"><b>LEGACY CHAMPIONS</b> LP Honey Badgers</Link>
+    <Link to="/wrap-2026" className="ticker-item"><b>2026 WRAP</b> The year's champions</Link><Link to="/leagues?league=legacy" className="ticker-item"><b>LEGACY CHAMPIONS</b> LP Honey Badgers</Link>
     <Link to="/leagues" className="ticker-item"><b>SEASON 3 CHAMPIONS</b> Desert Falcons</Link>
     <Link to="/leagues?league=ladies" className="ticker-item"><b>LADIES SEASON 2</b> Results · standings · rankings</Link>
   </>;

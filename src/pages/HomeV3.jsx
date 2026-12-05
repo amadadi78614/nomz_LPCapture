@@ -3,33 +3,35 @@ import { Season4Hero } from '../components/Season4Registration';
 import { DAISY_CUP, isUpcoming } from '../config/events';
 import useReveal from '../hooks/useReveal';
 import { Link } from 'react-router-dom';
-import LadiesLatestResult from '../components/LadiesLatestResult';
-import LadiesFinalGallery from '../components/LadiesFinalGallery';
 import '../styles/home-v3.css';
 import '../styles/grand-final.css';
+import '../styles/wrap2026.css';
+
+const WRAP_CHAMPS = [
+  ['Desert Falcons', "Men's Season 3 · first title"],
+  ['LP Honey Badgers', 'Legacy League'],
+  ['Uwaiz Patel & M Ashraf Arabi', 'Kruger Cup'],
+  ['Backhand Blossoms', 'Ladies Season 2 · first title'],
+  ['Jeanetta & Marli', 'Daisy Cup'],
+  ['Lowveld Padel', '3rd at the 360 Super Cup'],
+];
 
 export default function HomeV3() {
   useReveal();
   return <main className="hv3 gf-home">
     {isUpcoming(DAISY_CUP) && <DaisyCupFeature/>}
     <Season4Hero compact/>
-    <section className="gf-hero" aria-labelledby="final-title">
-      <div className="gf-copy">
-        <span className="gf-label">LOWVELD PADEL · LADIES FRANCHISE LEAGUE</span>
-        <p className="gf-date">22 OCTOBER 2026 / PLAY 360</p>
-        <h1 id="final-title">BLOSSOMS.<br/><em>CHAMPIONS.</em></h1>
-        <p className="gf-intro">Backhand Blossoms defeat Lunar Lillies <strong>7–6 to win the Season 2 title.</strong></p>
-        <div className="gf-matchup"><span>BACKHAND<br/><b>BLOSSOMS</b></span><i>7–6</i><span>LUNAR<br/><b>LILLIES</b></span></div>
-        <div className="hv3-actions"><a className="hv3-primary press" href="#ladies-final-gallery">Meet our champions ↓</a><Link to="/leagues?league=ladies">League hub →</Link></div>
-        <p className="gf-invite">Two rubbers each. One decisive bonus point. A final to remember.</p>
+    <section className="wrap26-home" aria-labelledby="wrap-title">
+      <div className="wrap26-home-copy">
+        <span className="wrap26-kicker">Lowveld Padel · The year in review</span>
+        <h1 id="wrap-title">2026 <span>Wrap</span></h1>
+        <p>Two first-time champions, a new cup and third place in the country.</p>
+        <Link to="/wrap-2026" className="btn s4-cta">See the 2026 Wrap →</Link>
       </div>
-      <a className="gf-poster" href="/ladies-champions-2026.webp" target="_blank" rel="noreferrer" aria-label="Open the Backhand Blossoms champions poster">
-        <img src="/ladies-champions-2026.webp" alt="Backhand Blossoms, Ladies Franchise League champions, beat Lunar Lillies 7–6 in the Grand Final." width="1024" height="1536" fetchPriority="high"/>
-        <span>THE CHAMPIONS POSTER ↗</span>
-      </a>
+      <ul className="wrap26-home-list">
+        {WRAP_CHAMPS.map(([title, what]) => <li key={title}><b>{title}</b><span>{what}</span></li>)}
+      </ul>
     </section>
-    <LadiesFinalGallery featuredOnly/>
-    <section className="gf-result-section reveal"><div className="hv3-section-heading"><div><span className="hv3-kicker">GRAND FINAL · 22 OCTOBER</span><h2>Every rubber. Every point.</h2></div><Link to="/live">Match Centre →</Link></div><LadiesLatestResult/></section>
     <section className="reveal" aria-label="Kruger Cup 2026" style={{margin:'16px auto 22px',padding:'22px 23px',border:'1px solid #ad8147',borderRadius:18,background:'linear-gradient(105deg,#101722,#271c13)',color:'#ffdb9e',display:'flex',gap:20,alignItems:'center',justifyContent:'space-between',flexWrap:'wrap'}}>
       <div style={{flex:'1 1 250px'}}>
         <p style={{fontSize:11,fontWeight:800,letterSpacing:2,margin:'0 0 7px',color:'#e8b363'}}>SATURDAY · 10 OCTOBER 2026 · PADEL 24</p>

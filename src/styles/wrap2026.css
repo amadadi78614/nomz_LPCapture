@@ -27,3 +27,16 @@
 .wrap26-next { margin-top: 28px; padding: 28px 24px; border-radius: 20px; text-align: center; border: 1px dashed var(--line-strong); }
 .wrap26-next h2 { margin: 8px 0 6px; font-size: 28px; }
 .wrap26-next p { color: var(--muted); }
+
+/* Home page banner */
+.wrap26-home { max-width: 1150px; margin: 18px auto 22px; padding: clamp(24px, 5vw, 44px); border-radius: 24px; border: 1px solid var(--line-strong);
+  display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr);
+  background: radial-gradient(700px 320px at 90% 0%, rgba(255,194,61,.22), transparent 60%), radial-gradient(600px 300px at 0% 100%, rgba(45,212,191,.14), transparent 60%), var(--surface); }
+@media (min-width: 820px) { .wrap26-home { grid-template-columns: 1fr 1.15fr; align-items: center; } }
+.wrap26-home h1 { margin: 8px 0 10px; font-size: clamp(48px, 9vw, 88px); line-height: .95; letter-spacing: -.02em; }
+.wrap26-home h1 span { background: var(--summer-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wrap26-home-copy p { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+.wrap26-home-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.wrap26-home-list li { padding: 12px 14px; border-radius: 14px; background: var(--ink); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.wrap26-home-list b { font-size: 15px; }
+.wrap26-home-list span { color: var(--gold); font-size: 12.5px; font-weight: 600; }

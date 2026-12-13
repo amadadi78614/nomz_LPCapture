@@ -30,6 +30,7 @@ import './styles/home-layout-final-fix.css';
 import './styles/season-awards.css';
 import './styles/motion.css';
 import './styles/summer.css';
+import './styles/vibe.css';
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {

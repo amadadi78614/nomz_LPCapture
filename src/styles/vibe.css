@@ -1,0 +1,150 @@
+/* ============================================================
+   Lowveld Padel: sitewide "night court" layer
+   Brings the 3D homepage look (navy, lime, big condensed type,
+   floodlights, court lines, motion) to every other page.
+   ============================================================ */
+body.lpv {
+  --lime: #d9f24a;
+  --lime-soft: rgba(217, 242, 74, 0.14);
+  --navy: #070b17;
+  --ink: #070b17;
+  --surface: rgba(19, 27, 50, 0.72);
+  --surface-2: rgba(32, 44, 78, 0.8);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --r: 16px;
+  background: var(--navy);
+}
+body.lpv ::selection { background: var(--lime); color: #0a1020; }
+
+/* ---------- stage: floodlights + court lines behind every page ---------- */
+.lpv-stage { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(70% 50% at 50% -10%, rgba(47, 125, 246, 0.16), transparent 70%),
+    linear-gradient(180deg, #070b17 0%, #080d1c 60%, #070b17 100%); }
+.lpv-stage::after { content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: radial-gradient(80% 70% at 50% 20%, #000 30%, transparent 80%); }
+.lpv-flood { position: absolute; width: 46vw; height: 46vw; max-width: 700px; max-height: 700px; border-radius: 50%; filter: blur(60px); opacity: .5; animation: lpvFlood 9s ease-in-out infinite alternate; }
+.lpv-f1 { left: -14vw; top: -22vw; background: radial-gradient(circle, rgba(47,125,246,.35), transparent 65%); }
+.lpv-f2 { right: -16vw; top: -18vw; background: radial-gradient(circle, rgba(217,242,74,.16), transparent 65%); animation-delay: -4s; }
+@keyframes lpvFlood { to { transform: translate3d(3vw, 2vw, 0) scale(1.08); opacity: .7; } }
+.lpv-court { position: absolute; right: -6vw; top: 70px; width: min(64vw, 860px); transform: perspective(900px) rotateX(58deg) rotateZ(-14deg); transform-origin: 70% 0; opacity: .7; -webkit-mask-image: linear-gradient(180deg,#000 25%,transparent 75%); mask-image: linear-gradient(180deg,#000 25%,transparent 75%); }
+.lpv-court rect, .lpv-court line { fill: none; stroke: var(--lime); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
+.lpv-court.draw rect, .lpv-court.draw line { animation: lpvDraw 1.6s cubic-bezier(.65,0,.35,1) forwards; }
+.lpv-court.draw line:nth-of-type(1) { animation-delay: .35s; }
+.lpv-court.draw line:nth-of-type(2), .lpv-court.draw line:nth-of-type(3) { animation-delay: .55s; }
+.lpv-court.draw line:nth-of-type(4) { animation-delay: .75s; }
+@keyframes lpvDraw { to { stroke-dashoffset: 0; } }
+@media (max-width: 760px) {
+  .lpv-court { width: 120vw; right: -40vw; top: 40px; opacity: .32; }
+  .lpv-flood { filter: blur(40px); opacity: .35; animation: none; }
+}
+
+/* ---------- route wipe ---------- */
+.lpv-wipe { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 200; pointer-events: none; overflow: hidden; }
+.lpv-wipe span { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--lime) 30%, #fff 50%, var(--lime) 70%, transparent); transform: translateX(-100%); box-shadow: 0 0 14px var(--lime); }
+.lpv-wipe.go span { animation: lpvWipe .9s cubic-bezier(.7,0,.3,1); }
+@keyframes lpvWipe { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* ---------- navigation ---------- */
+body.lpv .topnav a.active, body.lpv .topnav a[aria-current="page"] { color: #fff !important; }
+body.lpv .topnav a.active::after, body.lpv .topnav a[aria-current="page"]::after { background: var(--lime) !important; box-shadow: 0 0 10px var(--lime); }
+body.lpv .topnav .nav-cta, body.lpv .topnav .nav-cta.active, body.lpv .topnav .nav-cta:hover { background: var(--lime) !important; color: #0a1020 !important; }
+
+/* ---------- headline ---------- */
+body.lpv:not(.lpv-home) #main h1.lpv-h1 {
+  position: relative; isolation: isolate;
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(46px, 8.6vw, 128px); line-height: .88; letter-spacing: -.01em;
+  margin: 10px 0 18px; color: #fff; text-shadow: 0 10px 50px rgba(0,0,0,.4);
+  animation: lpvRise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+body.lpv:not(.lpv-home) #main h1.lpv-h1[data-echo]::after {
+  content: attr(data-echo); position: absolute; left: .07em; top: .09em; width: 100%; z-index: -1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--lime); opacity: .3; pointer-events: none;
+  animation: lpvEcho 1.3s .15s cubic-bezier(.2,.8,.2,1) both;
+}
+body.lpv:not(.lpv-home) #main h1.lpv-h1::before {
+  content: ""; position: absolute; left: 0; bottom: -10px; height: 4px; width: 72px; border-radius: 4px;
+  background: var(--lime); box-shadow: 0 0 16px var(--lime); transform-origin: left; animation: lpvBar .8s .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes lpvRise { from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+@keyframes lpvEcho { from { opacity: 0; transform: translate(-24px, 10px); } to { opacity: .3; transform: none; } }
+@keyframes lpvBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 760px) {
+  body.lpv:not(.lpv-home) #main h1.lpv-h1 { font-size: clamp(36px, 11.5vw, 60px); margin-bottom: 16px; overflow-wrap: break-word; }
+  body.lpv:not(.lpv-home) #main h1.lpv-h1[data-echo]::after { -webkit-text-stroke-width: 1px; opacity: .28; }
+}
+body.lpv .eyebrow { color: var(--lime); letter-spacing: .18em; }
+
+/* ---------- cards ---------- */
+body.lpv #main .card {
+  background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.015)), rgba(12,18,36,.72);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 16px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -24px rgba(0,0,0,.7);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s, background .3s;
+}
+body.lpv #main a.card:hover, body.lpv #main .card.lpv-tilt { border-color: rgba(217,242,74,.38); box-shadow: 0 24px 50px -22px rgba(0,0,0,.85), 0 0 0 1px rgba(217,242,74,.08), 0 0 30px -8px rgba(217,242,74,.25); }
+body.lpv #main .lpv-tilt { transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-3px); }
+body.lpv #main .card.lpv-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), transparent 60%); }
+body.lpv #main .card { position: relative; }
+body.lpv #main .stripe::before { box-shadow: 0 0 14px var(--stripe, var(--court)); }
+
+/* ---------- tabs, chips, buttons ---------- */
+body.lpv #main .tabbar { background: rgba(10,15,30,.7); border-color: rgba(255,255,255,.08); border-radius: 999px; padding: 4px; backdrop-filter: blur(8px); }
+body.lpv #main .tabbar button { border-radius: 999px; transition: background .25s, color .25s, transform .25s; }
+body.lpv #main .tabbar button:hover { background: rgba(255,255,255,.06); color: #fff; }
+body.lpv #main .tabbar button.on { background: var(--lime); color: #0a1020; border-color: var(--lime); box-shadow: 0 0 18px -4px var(--lime); }
+body.lpv #main .chip { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+body.lpv #main .btn { border-radius: 999px; padding: 11px 20px; transition: transform .25s, background .25s, box-shadow .25s; }
+body.lpv #main .btn:not(.ghost):not(.secondary):not(.live):not(.gold) { background: var(--lime); color: #0a1020; }
+body.lpv #main .btn:not(.ghost):not(.secondary):not(.live):not(.gold):hover { box-shadow: 0 0 24px -4px var(--lime); }
+body.lpv #main .btn.ghost, body.lpv #main .btn.secondary { background: transparent; border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+body.lpv #main .btn.ghost:hover, body.lpv #main .btn.secondary:hover { border-color: #fff; }
+body.lpv #main input:not([type=checkbox]):not([type=radio]), body.lpv #main select, body.lpv #main textarea { border-radius: 12px; }
+body.lpv #main input:focus-visible, body.lpv #main select:focus-visible, body.lpv #main textarea:focus-visible { outline: 2px solid var(--lime); outline-offset: 1px; }
+
+/* ---------- tables ---------- */
+body.lpv #main .tbl th, body.lpv #main table th { color: #9fb0d0; letter-spacing: .14em; }
+body.lpv #main tbody tr { transition: background .2s; }
+body.lpv #main tbody tr:hover { background: linear-gradient(90deg, rgba(217,242,74,.08), transparent 70%) !important; }
+body.lpv #main tbody tr:nth-child(1) .pos-badge { background: var(--lime); color: #0a1020; box-shadow: 0 0 12px -2px var(--lime); }
+body.lpv #main .lpv-row { animation: lpvRow .55s var(--d, 0ms) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lpvRow { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- scroll reveal ---------- */
+body.lpv .lpv-rv { opacity: 0; transform: translateY(26px); }
+body.lpv .lpv-rv.lpv-in { opacity: 1; transform: none; transition: opacity .7s var(--d, 0ms) cubic-bezier(.2,.8,.2,1), transform .7s var(--d, 0ms) cubic-bezier(.2,.8,.2,1); }
+body.lpv .lpv-rv.lpv-in.lpv-tilt { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+
+/* ---------- cursor ---------- */
+.lpv-cursor { position: fixed; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; z-index: 300; pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, #f4ff9a, #d9f24a 45%, #a9c21c); box-shadow: 0 0 16px rgba(217,242,74,.6);
+  transition: width .25s, height .25s, margin .25s, opacity .25s; }
+.lpv-cursor::before { content: ""; position: absolute; inset: 18% 10%; border: 1.5px solid rgba(255,255,255,.75); border-left-color: transparent; border-right-color: transparent; border-radius: 50%; }
+.lpv-cursor.hot { width: 42px; height: 42px; margin: -21px 0 0 -21px; opacity: .5; }
+
+/* ---------- footer ---------- */
+body.lpv .site-footer, body.lpv footer.site-footer { background: transparent; border-top: 1px solid rgba(217,242,74,.15); }
+
+/* ---------- calm on phones, still for reduced motion ---------- */
+@media (max-width: 760px) {
+  body.lpv #main .card { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.012)), #0c1224; }
+  body.lpv .lpv-rv { transform: translateY(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lpv-court rect, .lpv-court line { stroke-dashoffset: 0; animation: none !important; }
+  .lpv-flood, body.lpv #main h1.lpv-h1, body.lpv #main h1.lpv-h1::after, body.lpv #main h1.lpv-h1::before, body.lpv #main .lpv-row { animation: none !important; }
+  body.lpv .lpv-rv { opacity: 1; transform: none; }
+}
+
+/* bars match the night-court navy */
+body.lpv .ticker { background: #050812; }
+body.lpv .shell > header { background: rgba(7, 11, 23, 0.86) !important; }
+body.lpv .bottomnav { background: rgba(7, 11, 23, 0.94); }
+body.lpv .nav-more-panel { background: #0b1122 !important; }
+body.lpv .bottomnav a.active { color: var(--lime); }
+body.lpv .bottomnav a.active .ico { background: var(--lime) !important; color: #0a1020 !important; box-shadow: 0 0 14px -3px var(--lime); }

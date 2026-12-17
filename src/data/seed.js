@@ -802,16 +802,16 @@ export const rivalryById = (id) => RIVALRIES.find((r) => r.id === id);
  * for real history — fill names/franchises when you have them.
  */
 export const HALL_OF_FAME = {
-  // Only verified honours are named. Seasons 1-2 are not yet on record
-  // (sources in the repo conflict), and no official Season 3 MVP award
-  // has been published, so those read "not yet on record".
+  // Only confirmed honours are named. Season 1-2 champions and the Season 3
+  // joint MVPs confirmed by the league (17 Dec 2026). Season 1-2 MVPs are
+  // not yet on record.
   seasonChampions: [
     { season: 'Season 3', year: 2026, franchise: 'desert-falcons', note: 'Beat Sonic Viboras 14–8 in the Grand Final' },
-    { season: 'Season 2', year: 2025, franchise: null, note: 'Not yet on record' },
-    { season: 'Season 1', year: 2024, franchise: null, note: 'Not yet on record' },
+    { season: 'Season 2', year: 2025, franchise: 'sonic-viboras', note: 'Back-to-back champions' },
+    { season: 'Season 1', year: 2024, franchise: 'sonic-viboras', note: 'Inaugural champions' },
   ],
   mvps: [
-    { season: 'Season 3', year: 2026, playerId: null, note: 'Award not yet confirmed' },
+    { season: 'Season 3', year: 2026, playerId: null, note: 'Uwaiz Patel & Yusuf Patel · joint MVPs, Desert Falcons' },
     { season: 'Season 2', year: 2025, playerId: null, note: 'Not yet on record' },
     { season: 'Season 1', year: 2024, playerId: null, note: 'Not yet on record' },
   ],
@@ -858,16 +858,17 @@ export const auctionTopSpends = (n = 6) => auctionBoard().slice(0, n);
  * all start at 0/your data); current S3 form is computed live.
  */
 export const DYNASTY = {
-  spotlight: 'sonic-viboras',
-  spotlightStory: 'Sonic Viboras arrived in Season 3 chasing a maiden crown. Heinrich Coomans and Anton Grote have driven a relentless start — the title chase is real.',
+  spotlight: 'desert-falcons',
+  spotlightStory: 'Desert Falcons ended Sonic Viboras\u2019 run as back-to-back champions, beating them 14\u20138 in the Season 3 Grand Final for their first title.',
+  // titles confirmed by the league; notes = Season 3 regular-season finish
   legacy: [
-    { franchise: 'desert-falcons', titles: 0, finals: 0, note: 'Unbeaten and top of the table.' },
-    { franchise: 'sonic-viboras', titles: 0, finals: 0, note: 'Title chasers — second and climbing.' },
-    { franchise: 'samurai-kicksmashers', titles: 0, finals: 0, note: 'Explosive but inconsistent.' },
-    { franchise: 'ice-breakers', titles: 0, finals: 0, note: 'Found their feet in Week 2.' },
-    { franchise: 'avalanche-aces', titles: 0, finals: 0, note: 'Rebuilding after a tough start.' },
-    { franchise: 'sahara-lions', titles: 0, finals: 0, note: 'A game in hand and ambition.' },
-    { franchise: 'globo-boomerangs', titles: 0, finals: 0, note: 'Fighting for momentum.' },
+    { franchise: 'sonic-viboras', titles: 2, note: 'Champions in Seasons 1 and 2 · Season 3 runners-up' },
+    { franchise: 'desert-falcons', titles: 1, note: 'Season 3 champions · 1st in the regular season' },
+    { franchise: 'sahara-lions', titles: 0, note: '3rd in the Season 3 regular season' },
+    { franchise: 'ice-breakers', titles: 0, note: '4th in the Season 3 regular season' },
+    { franchise: 'globo-boomerangs', titles: 0, note: '5th in the Season 3 regular season' },
+    { franchise: 'avalanche-aces', titles: 0, note: '6th in the Season 3 regular season' },
+    { franchise: 'samurai-kicksmashers', titles: 0, note: '7th in the Season 3 regular season' },
   ],
 };
 

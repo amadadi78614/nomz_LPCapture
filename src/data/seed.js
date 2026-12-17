@@ -591,9 +591,25 @@ ratedRubbers.forEach((rb) => {
 });
 
 export const NEWS = [
-  { id: 'ladies-s2-playoffs', league: 'ladies', kicker: 'Ladies Season 2 · Playoffs Next', tag: 'ladies', date: '2026-09-23', href: '/live',
-    title: 'The final four are set for the Ladies Season 2 playoffs',
-    body: 'Backhand Blossoms, Lunar Lillies, Phoenix Flames and Net Novas have secured the four playoff places. The confirmed bracket, venues and court times will be published in the Match Centre.',
+  { id: 'mens-s4-registration', league: 'mens', kicker: "Men's Season 4 · Registration open", tag: 'mens', date: '2026-12-04', href: '/register?event=mens-franchise',
+    title: "Season 4 registration is open",
+    body: "Registered players go into the Season 4 draft. The season is planned for February or March 2027; dates, venues and the season fee will be confirmed before the draft.",
+  },
+  { id: 'daisy-cup-2026', league: 'ladies', kicker: 'Daisy Cup · Champions', tag: 'ladies', date: '2026-11-28', href: '/wrap-2026',
+    title: 'Jeanetta & Marli win the first Daisy Cup',
+    body: 'Jeanetta & Marli are the inaugural Daisy Cup champions. Amani & Deeja won the Plate.',
+  },
+  { id: 'ladies-s2-champions', league: 'ladies', kicker: 'Ladies Season 2 · Champions', tag: 'ladies', date: '2026-10-22', href: '/leagues?league=ladies',
+    title: 'Backhand Blossoms win the Ladies Season 2 title',
+    body: 'Backhand Blossoms edged Lunar Lillies 7–6 in the Grand Final at Play 360 on 22 October to win their first Ladies Franchise League title.',
+  },
+  { id: 'kruger-cup-2026', league: 'cups', kicker: 'Kruger Cup · Champions', tag: 'cups', date: '2026-10-10', href: '/kruger-cup-2026',
+    title: 'Uwaiz Patel & M Ashraf Arabi win the Kruger Cup',
+    body: 'Uwaiz Patel & M Ashraf Arabi won the Championship final against Yusuf Packery & Ahmed Mungalee at Padel 24 on 10 October. The Challenger division was also decided on the day.',
+  },
+  { id: 'ladies-s2-playoffs', league: 'ladies', kicker: 'Ladies Season 2 · Playoff line-up', tag: 'ladies', date: '2026-09-23', href: '/leagues?league=ladies',
+    title: 'The final four were set for the Ladies Season 2 playoffs',
+    body: 'Backhand Blossoms, Lunar Lillies, Phoenix Flames and Net Novas secured the four playoff places. Backhand Blossoms went on to win the title on 22 October.',
   },
   { id: 'ladies-s2-mw5', league: 'ladies', kicker: 'Matchweek 5 · Complete', tag: 'ladies', date: '2026-09-16', href: '/live',
     title: 'Lillies roar, Flames win and Blossoms hold top spot',
@@ -786,15 +802,18 @@ export const rivalryById = (id) => RIVALRIES.find((r) => r.id === id);
  * for real history — fill names/franchises when you have them.
  */
 export const HALL_OF_FAME = {
+  // Only verified honours are named. Seasons 1-2 are not yet on record
+  // (sources in the repo conflict), and no official Season 3 MVP award
+  // has been published, so those read "not yet on record".
   seasonChampions: [
-    { season: 'Season 3', year: 2026, franchise: null, note: 'In progress — Falcons & Viboras setting the pace' },
-    { season: 'Season 2', year: 2025, franchise: null, note: 'Add champion' },
-    { season: 'Season 1', year: 2024, franchise: null, note: 'Add champion' },
+    { season: 'Season 3', year: 2026, franchise: 'desert-falcons', note: 'Beat Sonic Viboras 14–8 in the Grand Final' },
+    { season: 'Season 2', year: 2025, franchise: null, note: 'Not yet on record' },
+    { season: 'Season 1', year: 2024, franchise: null, note: 'Not yet on record' },
   ],
   mvps: [
-    { season: 'Season 3', year: 2026, playerId: null, note: 'Race live — see the MVP leaderboard' },
-    { season: 'Season 2', year: 2025, playerId: null, note: 'Add MVP' },
-    { season: 'Season 1', year: 2024, playerId: null, note: 'Add MVP' },
+    { season: 'Season 3', year: 2026, playerId: null, note: 'Award not yet confirmed' },
+    { season: 'Season 2', year: 2025, playerId: null, note: 'Not yet on record' },
+    { season: 'Season 1', year: 2024, playerId: null, note: 'Not yet on record' },
   ],
   // editorial slots — fill with real names/quotes when ready
   allTimeGreats: [

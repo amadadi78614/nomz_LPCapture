@@ -28,7 +28,9 @@ export function LiveTicker() {
     <div className="ticker" role="marquee" aria-label="Live scores">
       <div className="ticker-track">
         <TickerItems />
-        <TickerItems />
+        <div className="ticker-dup" aria-hidden="true" inert="">
+          <TickerItems />
+        </div>
       </div>
     </div>
   );

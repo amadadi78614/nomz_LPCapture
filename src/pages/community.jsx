@@ -149,8 +149,6 @@ export function RivalryPage() {
  * HALL OF FAME  →  /hall-of-fame
  * ========================================================== */
 export function HallOfFame() {
-  const liveChamp = STANDINGS.mens.franchise[0];
-  const liveMvp = mvpLeader('mens');
   return (
     <div className="page">
       <span className="eyebrow" style={{ color: 'var(--gold)' }}>Hall of Fame</span>
@@ -160,15 +158,14 @@ export function HallOfFame() {
       <SectionHead title="Season Champions" />
       <div className="grid">
         {HALL_OF_FAME.seasonChampions.map((s) => {
-          const live = s.year === SEASON.year;
-          const fr = s.franchise ? franchiseById(s.franchise) : (live ? franchiseById(liveChamp.franchise_id) : null);
+          const fr = s.franchise ? franchiseById(s.franchise) : null;
           return (
             <div key={s.season} className="card stripe row spread" style={{ '--stripe': fr ? stripeVar(fr.id) : 'var(--gold)' }}>
               <span className="row" style={{ gap: 12 }}>
-                <span className="hof-medal">{live ? '◷' : '🏆'}</span>
+                <span className="hof-medal" aria-hidden="true">{fr ? '🏆' : '–'}</span>
                 <span>
                   <b style={{ fontFamily: 'var(--display)', textTransform: 'uppercase' }}>{s.season}</b>
-                  <div className="muted" style={{ fontSize: 12 }}>{live ? `Leading: ${fr.name} (${liveChamp.points} pts)` : (fr ? fr.name : s.note)}</div>
+                  <div className="muted" style={{ fontSize: 12 }}>{fr ? <><b style={{ color: 'var(--text)' }}>{fr.name}</b> · {s.note}</> : s.note}</div>
                 </span>
               </span>
               <span className="muted" style={{ fontSize: 12 }}>{s.year}</span>
@@ -180,8 +177,7 @@ export function HallOfFame() {
       <SectionHead title="MVP Winners" />
       <div className="grid">
         {HALL_OF_FAME.mvps.map((s) => {
-          const live = s.year === SEASON.year;
-          const pl = s.playerId ? playerById(s.playerId) : (live ? liveMvp : null);
+          const pl = s.playerId ? playerById(s.playerId) : null;
           return (
             <div key={s.season} className="card row spread">
               <span className="row" style={{ gap: 12 }}>
@@ -190,7 +186,6 @@ export function HallOfFame() {
                   <b>{s.season}</b>
                   <div className="muted" style={{ fontSize: 12 }}>
                     {pl ? <Link to={`/player/${pl.id}`} className="gold">{pl.name}</Link> : s.note}
-                    {live && pl ? ` · ${pl.stats.mvp_points} pts (live)` : ''}
                   </div>
                 </span>
               </span>
@@ -198,6 +193,22 @@ export function HallOfFame() {
             </div>
           );
         })}
+      </div>
+
+      <SectionHead title="Other 2026 honours" />
+      <div className="grid cols-2">
+        {[
+          ['Ladies Franchise League · Season 2', 'Backhand Blossoms', 'Beat Lunar Lillies 7–6 in the final, 22 October 2026', '/leagues?league=ladies'],
+          ['LP Legacy League · Inaugural season', 'LP Honey Badgers', 'Champions; LP Cheetahs second, LP Rhinos third', '/leagues?league=legacy'],
+          ['Kruger Cup · Championship', 'Uwaiz Patel & M Ashraf Arabi', 'Padel 24, 10 October 2026', '/kruger-cup-2026'],
+          ['Daisy Cup', 'Jeanetta & Marli', 'Inaugural champions, 28 November 2026', '/wrap-2026'],
+        ].map(([comp, who, line, to]) => (
+          <Link key={comp} to={to} className="card stripe press" style={{ '--stripe': 'var(--gold)', textDecoration: 'none' }}>
+            <span className="eyebrow">{comp}</span>
+            <b style={{ display: 'block', fontFamily: 'var(--display)', textTransform: 'uppercase', marginTop: 4 }}>{who}</b>
+            <p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>{line}</p>
+          </Link>
+        ))}
       </div>
 
       <SectionHead title="Biggest Moments" />
@@ -213,27 +224,22 @@ export function HallOfFame() {
         ))}
       </div>
 
-      <SectionHead title="All-Time Greats" />
-      <div className="grid cols-2">
-        {HALL_OF_FAME.allTimeGreats.map((g, i) => (
-          <div key={i} className="card hof-empty">
-            <span className="hof-medal" style={{ opacity: .5 }}>☆</span>
-            <b>{g.name || 'To be inducted'}</b>
-            <p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>{g.blurb}</p>
-          </div>
-        ))}
-      </div>
-
-      <SectionHead title="Best Captains" />
-      <div className="grid cols-2">
-        {HALL_OF_FAME.bestCaptains.map((c, i) => (
-          <div key={i} className="card hof-empty">
-            <span className="hof-medal" style={{ opacity: .5 }}>©</span>
-            <b>{c.name || 'To be named'}</b>
-            <p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>{c.blurb}</p>
-          </div>
-        ))}
-      </div>
+      {HALL_OF_FAME.allTimeGreats.some((g) => g.name) && <>
+        <SectionHead title="All-Time Greats" />
+        <div className="grid cols-2">
+          {HALL_OF_FAME.allTimeGreats.filter((g) => g.name).map((g) => (
+            <div key={g.name} className="card"><b>{g.name}</b><p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>{g.blurb}</p></div>
+          ))}
+        </div>
+      </>}
+      {HALL_OF_FAME.bestCaptains.some((c) => c.name) && <>
+        <SectionHead title="Best Captains" />
+        <div className="grid cols-2">
+          {HALL_OF_FAME.bestCaptains.filter((c) => c.name).map((c) => (
+            <div key={c.name} className="card"><b>{c.name}</b><p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>{c.blurb}</p></div>
+          ))}
+        </div>
+      </>}
       <style>{`
         .hof-medal { font-size:22px; }
         .hof-empty { text-align:center; display:flex; flex-direction:column; align-items:center; gap:2px; border-style:dashed; }

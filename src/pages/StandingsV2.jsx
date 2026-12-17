@@ -19,6 +19,7 @@ function completedFixtures(row, tier = 'franchise') {
 function LeagueTable({ league, tier }) {
   const rows = STANDINGS[league]?.[tier] || [];
   const hasAdjustment = rows.some((row) => row.adj);
+  const rounds = rows.length ? Math.max(...rows.map((row) => Number(completedFixtures(row, tier)) || 0)) : 0;
 
   if (league === 'ladies') {
     return (
@@ -71,7 +72,7 @@ function LeagueTable({ league, tier }) {
         </tbody>
       </table>
       <div className="standings-key muted">
-        Updated through Round 5 · R = completed fixtures · P = rubbers played{hasAdjustment ? ' · * includes a league points adjustment' : ''}.
+        {rounds ? `Through Round ${rounds} · ` : ''}R = completed fixtures · P = rubbers played{hasAdjustment ? ' · * includes a league points adjustment' : ''}.
       </div>
     </div>
   );
@@ -86,7 +87,7 @@ export default function StandingsV2() {
     <div className="page standings-page">
       <h1 className="display">Log Tables</h1>
       <p className="muted standings-intro">
-        Round 5 is included across Franchise, P1, P2 and P3. R tracks completed fixtures, while P tracks rubbers played.
+        Final regular-season logs for each competition. R tracks completed fixtures, while P tracks rubbers played.
       </p>
 
       <div className="tabbar mt standings-tabs">

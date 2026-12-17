@@ -13,14 +13,14 @@ const CHAMPS = [
   { title: 'Desert Falcons', tag: "Men's Franchise League · Season 3", line: 'First title. 14–8 in the Grand Final over Sonic Viboras.', img: '/logos/desert-falcons.webp', to: '/leagues', c1: '#c8792b', c2: '#3a1d0b' },
   { title: 'Backhand Blossoms', tag: 'Ladies Franchise League · Season 2', line: 'First title. 7–6 over Lunar Lillies in a final that went the distance.', img: '/logos/backhand-blossoms.webp', to: '/leagues?league=ladies', c1: '#d9488f', c2: '#2a0d22' },
   { title: 'LP Honey Badgers', tag: 'LP Legacy League · Inaugural', line: 'Champions of the first Legacy League. Cheetahs second, Rhinos third.', img: '/legacy/lp-honey-badgers.jpeg', to: '/leagues?league=legacy', c1: '#8fb021', c2: '#0e1606' },
-  { title: 'The Kruger Cup', tag: 'Padel 24 · October 2026', line: 'A new cup, a full day of padel and a pair crowned kings of the Kruger.', img: '/kruger-cup/assets/lion-hero.webp', to: '/kruger-cup-2026', c1: '#e0a24a', c2: '#20140a', cover: true },
-  { title: 'The Daisy Cup', tag: 'Ladies pairs · November 2026', line: 'The first Daisy Cup, where champions bloom.', glyph: 'daisy', to: '/wrap-2026', c1: '#f2c94c', c2: '#2b1530' },
+  { title: 'The Kruger Cup', tag: 'Padel 24 · October 2026', line: 'Uwaiz Patel & M Ashraf Arabi won the Championship final.', img: '/kruger-cup/assets/lion-hero.webp', to: '/kruger-cup-2026', c1: '#e0a24a', c2: '#20140a', cover: true },
+  { title: 'The Daisy Cup', tag: 'Ladies pairs · November 2026', line: 'Jeanetta & Marli won the first Daisy Cup.', glyph: 'daisy', to: '/wrap-2026', c1: '#f2c94c', c2: '#2b1530' },
   { title: '3rd in SA', tag: '360 Super Cup · National', line: 'Lowveld Padel finishes third in the country. 20 matches, 10 wins, 28 points.', glyph: '3RD', to: '/360-super-cup', c1: '#2f7df6', c2: '#071535' },
 ];
 
 const STATS = [
   { n: 3, suf: '', label: 'Franchise seasons played' },
-  { n: 6, suf: '', label: 'Champions crowned in 2026' },
+  { n: 5, suf: '', label: 'Titles decided in 2026' },
   { n: 48, suf: '', label: 'Players in the Legacy League' },
   { n: 3, suf: 'rd', label: 'In South Africa at the 360 Super Cup' },
 ];
@@ -84,7 +84,7 @@ export default function HomeX() {
 
     const ctx = gsap.context(() => {
       // hero: title splits apart, court camera swoops down to the baseline
-      const ht = gsap.timeline({ scrollTrigger: { trigger: '.hx-hero', start: 'top top', end: '+=120%', scrub: .6, pin: true, onUpdate: s => court && court.setProgress(s.progress) } });
+      const ht = gsap.timeline({ scrollTrigger: { trigger: '.hx-hero', start: 'top top', end: window.innerWidth < 760 ? '+=55%' : '+=120%', scrub: .6, pin: true, onUpdate: s => court && court.setProgress(s.progress) } });
       ht.to('.hx-w1', { xPercent: -60, opacity: .0, ease: 'none' }, 0)
         .to('.hx-w2', { xPercent: 60, opacity: .0, ease: 'none' }, 0)
         .to('.hx-hero-foot', { y: -60, opacity: 0, ease: 'none' }, 0)
@@ -156,7 +156,7 @@ export default function HomeX() {
     </section>
 
     <section className="hx-champs" aria-labelledby="hx-champs-title">
-      <div className="hx-champs-head"><span className="hx-kicker">2026 · The year in review</span><h2 id="hx-champs-title">Six champions.<br />One year.</h2><Link to="/wrap-2026" className="hx-link">See the full 2026 Wrap →</Link></div>
+      <div className="hx-champs-head"><span className="hx-kicker">2026 · The year in review</span><h2 id="hx-champs-title">Five titles.<br />One national podium.</h2><Link to="/wrap-2026" className="hx-link">See the full 2026 Wrap →</Link></div>
       <div className="hx-track">
         {CHAMPS.map((c, i) => <Link to={c.to} className="hx-card" key={c.title} style={{ '--c1': c.c1, '--c2': c.c2 }}>
           <div className={`hx-card-art${c.cover ? ' cover' : ''}`}>

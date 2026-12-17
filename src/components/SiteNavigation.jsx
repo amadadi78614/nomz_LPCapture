@@ -2,6 +2,7 @@ import { CartCount } from '../commerce/store';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { FIXTURES } from '../data/seed';
+import { NAV_GROUPS } from '../config/navGroups';
 
 // Main links shown in the top bar. Everything else sits under "More".
 const DESKTOP_NAV = [
@@ -13,19 +14,10 @@ const DESKTOP_NAV = [
   ['/shop', 'Shop'],
 ];
 
-const MORE_NAV = [
-  ['/wrap-2026', '2026 Wrap'],
-  ['/360-super-cup', 'Super Cup'],
-  ['/kruger-cup-2026', 'Kruger Cup 2026'],
-  ['/all-time-rankings', 'All-Time Rankings'],
-  ['/rankings', 'LP Ratings'],
-  ['/tv', 'Lowveld TV'],
-  ['/gallery', 'Photo Gallery'],
-  ['/hall-of-fame', 'Hall of Fame'],
-  ['/rivalries', 'Rivalries'],
-  ['/sponsors', 'Sponsors'],
-  ['/privacy', 'Privacy & POPIA'],
-];
+// Desktop "More" shows the grouped pages not already in the top bar.
+const TOP = new Set(DESKTOP_NAV.map(([to]) => to));
+const MORE_GROUPS = NAV_GROUPS.map((g) => ({ ...g, links: g.links.filter(([to]) => !TOP.has(to) && to !== '/register') })).filter((g) => g.links.length);
+const MORE_NAV = MORE_GROUPS.flatMap((g) => g.links);
 
 const MOBILE_NAV = [
   ['/', '⌂', 'Home'],
@@ -64,8 +56,13 @@ function MoreMenu() {
         More <span aria-hidden="true">▾</span>
       </button>
       <div className={`nav-more-panel${open ? ' open' : ''}`} role="menu" hidden={!open}>
-        {MORE_NAV.map(([to, label]) => (
-          <NavLink key={to} to={to} role="menuitem" className={navClass}>{label}</NavLink>
+        {MORE_GROUPS.map((g) => (
+          <div key={g.title} className="nav-more-group" role="group" aria-label={g.title}>
+            <span className="nav-more-title" aria-hidden="true">{g.title}</span>
+            {g.links.map(([to, label]) => (
+              <NavLink key={to} to={to} role="menuitem" className={navClass}>{label}</NavLink>
+            ))}
+          </div>
         ))}
       </div>
     </div>
@@ -75,7 +72,6 @@ function MoreMenu() {
 export function TopBar() {
   return (
     <header style={{ background: 'rgba(7,10,19,0.97)', borderBottom: '1px solid var(--line)', backdropFilter: 'blur(12px)', position: 'sticky', top: 'var(--ticker-h)', zIndex: 40 }}>
-      <a href="#main" className="skip-link">Skip to content</a>
       <div className="topbar">
         <NavLink to="/" end className="row" style={{ gap: 10 }}>
           <img src="/brand/lp-mark.png" alt="Lowveld Padel" style={{ borderRadius: '50%' }} />
@@ -98,8 +94,10 @@ export function TopBar() {
         .nav-more{position:relative}
         .nav-more-btn{background:none;border:0;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:8px 12px;border-radius:8px;color:var(--muted)}
         .nav-more-btn:hover,.nav-more-btn.active,.nav-more-btn[aria-expanded="true"]{color:var(--text);background:rgba(255,255,255,.05)}
-        .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:grid;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#0d1322;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:top right;opacity:0;transform:scale(.97) translateY(-4px);transition:opacity .16s ease-out,transform .16s ease-out}
+        .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#0d1322;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:top right;opacity:0;transform:scale(.97) translateY(-4px);transition:opacity .16s ease-out,transform .16s ease-out}
         .nav-more-panel.open{opacity:1;transform:none}
+        .nav-more-group{display:grid;gap:1px;align-content:start}
+        .nav-more-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:6px 11px 2px}
         .nav-more-panel a{display:block;padding:9px 11px;border-radius:9px;white-space:nowrap}
         .nav-more-panel a:hover,.nav-more-panel a.active{background:rgba(255,255,255,.06)}
         .nav-more-panel a.active::after,.topnav .nav-cta::after{display:none}

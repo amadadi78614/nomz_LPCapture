@@ -1,6 +1,6 @@
 import DaisyCupFeature from '../components/DaisyCupFeature';
 import EventBookings from '../commerce/EventBookings';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { UPCOMING_EVENTS, UpcomingEvent } from '../data/upcomingEvents';
 import { submitRegistration } from '../lib/supabase';
@@ -294,6 +294,11 @@ export function Registration() {
     setSearchParams(next);
   }
   const active = TABS.find((item) => item.id === tab);
+  useEffect(() => {
+    if (!active) return;
+    const verb = active.status === 'open' ? 'Register for' : active.status === 'soon' ? 'Coming soon:' : 'Registration closed:';
+    document.title = `${verb} ${active.label.replace(' — ', ' ')} | Lowveld Padel`;
+  }, [active]);
 
   return (
     <div className="page">

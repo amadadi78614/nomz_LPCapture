@@ -1,3 +1,4 @@
+import { NAV_GROUPS } from '../config/navGroups';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -2063,13 +2064,13 @@ export function Rankings() {
 /* =========================== NEWS ============================= */
 export function NewsCentre() {
   const [tag, setTag] = useState('all');
-  const list = NEWS.filter((n) => tag === 'all' || n.tag === tag);
-  const tabs = [['all', 'Latest'], ['ladies', 'Ladies'], ['legacy', 'Legacy'], ['supercup', 'Super Cup'], ['mens', "Men's"]];
+  const list = NEWS.filter((n) => tag === 'all' || n.tag === tag).sort((a, b) => b.date.localeCompare(a.date));
+  const tabs = [['all', 'Latest'], ['ladies', 'Ladies'], ['legacy', 'Legacy'], ['cups', 'Cups'], ['supercup', 'Super Cup'], ['mens', "Men's"]];
   return (
     <div className="page news-centre-page">
       <span className="eyebrow">Lowveld Padel · Current stories</span>
       <h1 className="display">News Centre</h1>
-      <p className="muted" style={{maxWidth:720,marginTop:4}}>Results, champions and the road to the Ladies Season 2 playoffs.</p>
+      <p className="muted" style={{maxWidth:720,marginTop:4}}>Results, champions and registration news from Lowveld Padel.</p>
       <div className="tabbar mt">
         {tabs.map(([value, label]) => (
           <button key={value} className={tag === value ? 'on' : ''} onClick={() => setTag(value)}>{label}</button>
@@ -2077,7 +2078,7 @@ export function NewsCentre() {
       </div>
       <div className="grid cols-2 mt">
         {list.map((n, index) => (
-          <article key={n.id} className={`card news-card stripe ${tag === 'all' && index === 0 ? 'news-card-lead' : ''}`} style={{ '--stripe': n.tag === 'ladies' ? '#ef4fa0' : n.tag === 'legacy' ? 'var(--gold)' : n.tag === 'supercup' ? '#20c77a' : 'var(--court)' }}>
+          <article key={n.id} className={`card news-card stripe ${tag === 'all' && index === 0 ? 'news-card-lead' : ''}`} style={{ '--stripe': n.tag === 'ladies' ? '#ef4fa0' : n.tag === 'legacy' ? 'var(--gold)' : n.tag === 'supercup' || n.tag === 'cups' ? '#20c77a' : 'var(--court)' }}>
             <span className="kicker">{n.kicker}</span>
             <h3>{n.title}</h3>
             <p className="muted" style={{ fontSize: 13.5 }}>{n.body}</p>
@@ -2101,7 +2102,7 @@ export function SponsorCentre() {
     <div className="page">
       <h1 className="display">Partner with Lowveld Padel</h1>
       <p className="muted" style={{ maxWidth: 620 }}>
-        A daily-visit audience of players, families and fans across Mbombela and the Lowveld — with measured, reported exposure: impressions, clicks and matchnight reach per partner.
+        Reach the players, families and fans who follow Lowveld Padel's leagues and cups in Mbombela and the Lowveld. Packages run per season; exposure reporting is agreed with each partner.
       </p>
       <div className="grid cols-2 mt">
         {tiers.map((t) => (
@@ -2129,7 +2130,7 @@ export function SponsorCentre() {
       </div>
       <div className="card mt center" style={{ padding: 28 }}>
         <h2 className="display">Become a partner</h2>
-        <p className="muted" style={{ margin: '6px 0 14px' }}>Get the Season 3 commercial deck and live audience numbers.</p>
+        <p className="muted" style={{ margin: '6px 0 14px' }}>Ask for the Season 4 partner pack. Packages and pricing are confirmed per season.</p>
         <a className="btn gold" href="mailto:partners@lowveldpadel.co.za">Request the partner pack</a>
       </div>
     </div>
@@ -2138,25 +2139,22 @@ export function SponsorCentre() {
 
 /* =========================== MORE ============================= */
 export function More() {
-  const items = [
-    ['Registrations & Upcoming Events', '/register'], ['LP Shop', '/shop'],
-    ['360 Super Cup', '/360-super-cup'], ['Legacy League', '/legacy-league'], ['Predictor', '/predictor'], ['Lowveld TV', '/tv'], ['Photo Gallery', '/gallery'],
-    ['Rivalries', '/rivalries'], ['Hall of Fame', '/hall-of-fame'], ['Draft & Auction', '/draft'], ['Dynasty Tracker', '/dynasty'],
-    ['Fan Zone', '/fan-zone'], ['Community', '/community'], ['Sports Hub', '/sports-hub'], ['Rankings', '/rankings'],
-    ['Franchises', '/franchises'], ['Players', '/players'], ['All-Time Rankings', '/all-time-rankings'], ['Kruger Cup 2026', '/kruger-cup-2026'],
-    ['News Centre', '/news'], ['Sponsors', '/sponsors'], ['Privacy & POPIA', '/privacy'],
-  ];
   return (
     <div className="page">
       <h1 className="display">More</h1>
       <a href="/play/" className="card row spread mt" style={{ background: 'linear-gradient(130deg,#f1b654,#e4c084)', color: '#131820', textDecoration: 'none' }}>
-        <span><b>🎮 PlayPadel</b><br /><span style={{ fontSize: 13 }}>Our free padel game. Play in your browser or install it on your phone.</span></span><span>→</span>
+        <span><b>🎮 PlayPadel</b><br /><span style={{ fontSize: 13 }}>Our free padel game. Play in your browser or install it on your phone.</span></span><span aria-hidden="true">→</span>
       </a>
-      <div className="grid cols-2 mt">
-        {items.map(([l, to]) => (
-          <Link key={to} to={to} className="card row spread press"><b>{l}</b><span className="muted">→</span></Link>
-        ))}
-      </div>
+      {NAV_GROUPS.map((g) => (
+        <section key={g.title} className="more-group" aria-labelledby={`more-${g.title.replace(/\W+/g, '-')}`}>
+          <h2 id={`more-${g.title.replace(/\W+/g, '-')}`} className="eyebrow" style={{ margin: '22px 0 8px' }}>{g.title}</h2>
+          <div className="grid cols-2">
+            {g.links.map(([to, l]) => (
+              <Link key={to} to={to} className="card row spread press" style={{ padding: '14px 16px', minHeight: 48 }}><b>{l}</b><span className="muted" aria-hidden="true">→</span></Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

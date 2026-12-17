@@ -26,7 +26,6 @@ export function SeasonAwards({ compact = false }) {
         </p>
         <div className="season-award-tags">
           <span>Current leader</span>
-          <span>12 years old</span>
           <span>Desert Falcons</span>
         </div>
       </article>

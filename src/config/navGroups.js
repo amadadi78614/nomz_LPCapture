@@ -5,7 +5,7 @@ export const NAV_GROUPS = [
     ['/register', 'Registration Centre'], ['/leagues', 'Leagues'], ['/standings', 'Standings'], ['/franchises', 'Franchises'],
   ] },
   { title: 'Results & stats', links: [
-    ['/players', 'Players'], ['/rankings', 'LP Ratings'], ['/all-time-rankings', 'All-Time Rankings'], ['/hall-of-fame', 'Hall of Fame'], ['/rivalries', 'Rivalries'], ['/draft', 'Draft & Auction'],
+    ['/players', 'Players'], ['/rankings', 'LP Ratings'], ['/all-time-rankings', 'All-Time Rankings'], ['/hall-of-fame', 'Hall of Fame'], ['/dynasty', 'Dynasty Tracker'], ['/rivalries', 'Rivalries'], ['/draft', 'Draft & Auction'],
   ] },
   { title: 'Events', links: [
     ['/wrap-2026', '2026 Wrap'], ['/kruger-cup-2026', 'Kruger Cup 2026'], ['/360-super-cup', '360 Super Cup'],

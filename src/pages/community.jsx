@@ -350,7 +350,7 @@ export function Dynasty() {
         <div className="dyn-hero" style={{ background: `linear-gradient(135deg, ${stripeVar(spot.id)}, transparent 70%)` }}>
           <img src={spot.logo} alt="" />
           <div>
-            <span className="eyebrow">Title chase</span>
+            <span className="eyebrow">Reigning champions</span>
             <h2 style={{ fontFamily: 'var(--display)', textTransform: 'uppercase', margin: '2px 0' }}>{spot.name}</h2>
             {spotRow && <span className="muted">{spotRow.points} pts · #{sFr.indexOf(spotRow) + 1} · {spotRow.won}-{spotRow.lost}</span>}
           </div>
@@ -368,7 +368,6 @@ export function Dynasty() {
               <FranchiseChip id={l.franchise} />
               <div className="row" style={{ gap: 16, marginTop: 10 }}>
                 <span><b className="num" style={{ fontSize: 20 }}>{l.titles}</b><div className="muted" style={{ fontSize: 11 }}>Titles</div></span>
-                <span><b className="num" style={{ fontSize: 20 }}>{l.finals}</b><div className="muted" style={{ fontSize: 11 }}>Finals</div></span>
                 {row && <span><b className="num" style={{ fontSize: 20 }}>{row.points}</b><div className="muted" style={{ fontSize: 11 }}>S3 pts</div></span>}
               </div>
               <p className="muted" style={{ fontSize: 12, margin: '8px 0 0' }}>{l.note}</p>
@@ -376,7 +375,7 @@ export function Dynasty() {
           );
         })}
       </div>
-      <p className="muted mt" style={{ fontSize: 12 }}>Title &amp; finals counts start at zero — they'll fill as Lowveld Padel crowns its champions.</p>
+      <p className="muted mt" style={{ fontSize: 12 }}>Men's Franchise League titles, Seasons 1–3.</p>
       <style>{`.dyn-hero { display:flex; align-items:center; gap:16px; padding:18px 16px; } .dyn-hero img { width:64px; height:64px; object-fit:contain; }`}</style>
     </div>
   );

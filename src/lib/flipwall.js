@@ -1,5 +1,6 @@
-// The champions wall: the back glass of a padel court. A ball hits the glass and the panels
-// flip, rippling out from the hit, to show the next title. Driven by scroll; draws only while moving.
+// The champions wall: the back glass of a padel court. The panels flip over once, left to right, to show the
+// next title, then rest. The camera never moves and nothing is tied to scroll speed: an earlier version with a
+// flying ball and a drifting camera made people queasy.
 import * as THREE from 'three';
 
 const LIME = '#d9f24a', DISPLAY = '"Saira Condensed","Arial Narrow",sans-serif', DATA = '"Saira",sans-serif';
@@ -43,9 +44,9 @@ function poster(item, img, W, H, tall) {
   // words
   const x = tall ? 78 * u : W * .475, max = tall ? W - 150 * u : W * .485; let y = tall ? H * .64 : 165 * u;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.fillStyle = LIME; g.font = `700 ${(tall ? 36 : 34) * u}px ${DATA}`; g.fillText(item.league, x, y, max);
+  g.fillStyle = LIME; g.font = `700 ${(tall ? 36 : 34) * u}px ${DATA}`; g.fillText(item.date, x, y, max);
   g.fillStyle = '#fff'; let size = (tall ? 132 : 200) * u; let rows;
-  do { g.font = `800 ${size}px ${DISPLAY}`; rows = (item.rows || wrap(g, item.title, max)).map(t => t.toUpperCase()); size *= .94; } while ((rows.length > 2 || rows.some(r => g.measureText(r).width > max)) && size > 40 * u);
+  do { g.font = `800 ${size}px ${DISPLAY}`; rows = item.event.map(t => t.toUpperCase()); size *= .94; } while ((rows.length > 2 || rows.some(r => g.measureText(r).width > max)) && size > 40 * u);
   size /= .94; y += size * .95; rows.forEach(r => { g.fillText(r, x, y); y += size * .86; });
   if (item.score && !tall) {
     y = H - 100 * u; g.fillStyle = LIME; g.font = `800 ${215 * u}px ${DISPLAY}`; g.fillText(item.score, x, y); const sw = g.measureText(item.score).width;
@@ -95,41 +96,17 @@ export async function createFlipWall(canvas, items, { tall = false, reduced = fa
   const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W * 2.6, 12), new THREE.MeshBasicMaterial({ map: ft, transparent: true })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.05, 5.9); scene.add(floor);
 
-  // ball, its trail and the hit
-  const dot = document.createElement('canvas'); dot.width = dot.height = 64; { const g = dot.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.35, 'rgba(255,255,255,.45)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }
-  const glow = new THREE.CanvasTexture(dot);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(.17, 24, 16), new THREE.MeshLambertMaterial({ color: LIME, emissive: LIME, emissiveIntensity: .35 })); scene.add(ball);
-  const add = (color, op) => new THREE.SpriteMaterial({ map: glow, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending });
-  const trail = Array.from({ length: 9 }, (_, i) => { const s = new THREE.Sprite(add(LIME, .42 * (1 - i / 9))); s.scale.setScalar(.62 * (1 - i / 12)); scene.add(s); return s; });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 56), new THREE.MeshBasicMaterial({ color: LIME, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(ring);
-  const flash = new THREE.Sprite(add('#ffffff', 1)); scene.add(flash);
-
-  const N = items.length, HIT = .44;
-  const hits = Array.from({ length: N }, (_, k) => new THREE.Vector3([-.18, .24, -.3, .1, .32, -.1][k % 6] * W, H * [.55, .42, .62, .38, .58, .5][k % 6], .12));
+  const N = items.length, DUR = 1.05;
   const cl = (v) => Math.min(1, Math.max(0, v)), ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const ptr = { x: 0, cx: 0, y: 0, cy: 0 };
-  let cur = 0, target = 0, dist = 10, raf = 0, last = 0, seen = true, dead = false, slow = 0;
-  const A = new THREE.Vector3(), tmp = new THREE.Vector3();
-  const ballAt = (k, f, out) => {
-    const h = hits[k], s = k % 2 ? 1 : -1;
-    if (f < HIT) { const t = cl((f - .06) / (HIT - .06)); A.set(s * W * .34, H * .1, dist * .8); out.lerpVectors(A, h, t); out.y += Math.sin(t * Math.PI) * H * .34; }
-    else { const t = cl((f - HIT) / .42); A.set(-s * W * .42, -.1, dist * .95); out.lerpVectors(h, A, t); out.y += Math.sin(t * Math.PI) * H * .22; }
-    return out;
-  };
+  let from = 0, to = 0, t01 = 1, want = 0, dist = 10, raf = 0, last = 0, seen = true, dead = false, slow = 0;
   const pose = () => {
-    const k = Math.min(N - 1, Math.floor(cur + 1e-4)), f = Math.max(0, cur - k), n = Math.min(N - 1, k + 1), hit = hits[k], moving = f > .06 && f < .86 && k < N - 1;
+    const dir = to >= from ? 1 : -1;
     for (const p of panes) {
-      const d = Math.hypot(p.g.position.x - hit.x, p.g.position.y - hit.y) / pw, t = ease(cl((f - HIT - d * .055) / .27));
-      if (p.front.material !== mats[k]) p.front.material = mats[k]; if (p.back.material !== mats[n]) p.back.material = mats[n];
-      p.g.rotation.y = (k % 2 ? 1 : -1) * Math.PI * t; p.g.position.z = Math.sin(t * Math.PI) * .25;
+      const o = (dir > 0 ? p.c : COLS - 1 - p.c) / COLS, t = ease(cl((t01 - o * .42) / .58));
+      if (p.front.material !== mats[from]) p.front.material = mats[from]; if (p.back.material !== mats[to]) p.back.material = mats[to];
+      p.g.rotation.y = -dir * Math.PI * t;
     }
-    ball.visible = moving; if (moving) { ballAt(k, f, ball.position); ball.rotation.x = f * 30; }
-    trail.forEach((s, i) => { const q = f - (i + 1) * .012; s.visible = moving && q > .06 && (f < HIT || q > HIT); if (s.visible) ballAt(k, q, s.position); });
-    const r = cl((f - HIT) / .3); ring.visible = flash.visible = moving && r > 0 && r < 1;
-    if (ring.visible) { ring.position.copy(hit).setZ(.42); ring.scale.setScalar(.15 + r * 2.4); ring.material.opacity = (1 - r) * .9; flash.position.copy(ring.position); flash.scale.setScalar(1 + r * 2.5); flash.material.opacity = (1 - r) * (1 - r) * .85; }
-    const shake = moving && r > 0 ? Math.sin(r * 30) * (1 - r) * (1 - r) * .035 : 0;
-    cam.position.set(Math.sin((cur - (N - 1) / 2) * .11) * dist * .24 + ptr.cx * .7, H * .46 + ptr.cy * -.25 + shake, dist);
-    cam.lookAt(tmp.set(shake, H * (tall ? .46 : .44), 0));
+    cam.position.set(0, H * .46, dist); cam.lookAt(0, H * (tall ? .46 : .44), 0);
   };
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; const r = Math.min(cap, devicePixelRatio || 1);
@@ -137,24 +114,22 @@ export async function createFlipWall(canvas, items, { tall = false, reduced = fa
     cam.aspect = w / h; cam.updateProjectionMatrix(); const t = Math.tan(cam.fov * Math.PI / 360); dist = Math.max((W + (tall ? .25 : .9)) / 2 / (t * cam.aspect), (H + (tall ? .55 : .75)) / 2 / t); wake();
   };
   const tick = (now) => {
-    raf = 0; if (dead) return; const gapMs = last ? now - last : 16, dt = Math.min(.05, gapMs / 1000); last = now; let busy = false;
-    const d = target - cur; if (Math.abs(d) > .0006) { cur += reduced ? d : d * (1 - Math.exp(-dt * 8)); busy = true; } else cur = target;
-    const ex = ptr.x - ptr.cx, ey = ptr.y - ptr.cy; if (Math.abs(ex) + Math.abs(ey) > .003) { const k = 1 - Math.exp(-dt * 5); ptr.cx += ex * k; ptr.cy += ey * k; busy = true; }
+    raf = 0; if (dead) return; const gapMs = last ? now - last : 16, dt = Math.min(.05, gapMs / 1000); last = now;
+    if (t01 >= 1 && want !== to) { from = to; to = want; t01 = 0; }
+    if (t01 < 1) { t01 = reduced ? 1 : Math.min(1, t01 + dt / DUR); }
     if (gapMs > 30 && gapMs < 400) { if (++slow > 16 && Math.min(cap, devicePixelRatio || 1) > .8) { cap = Math.max(.75, Math.min(cap, devicePixelRatio || 1) - .25); slow = 0; size(); } } else if (slow > 0) slow -= .25;
-    pose(); renderer.render(scene, cam); if (busy && seen) wake(); else last = 0;
+    pose(); renderer.render(scene, cam); if ((t01 < 1 || want !== to) && seen) wake(); else last = 0;
   };
   const wake = () => { if (!raf && seen && !dead) raf = requestAnimationFrame(tick); };
-  const onPtr = (e) => { if (e.pointerType !== 'mouse' || reduced) return; ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; wake(); };
-  addEventListener('pointermove', onPtr, { passive: true });
   const ro = new ResizeObserver(size); ro.observe(canvas);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }); io.observe(canvas);
 
   // rehearse every flip on the hidden canvas, a step at a time, so nothing stalls on the first scroll
-  size(); const gl = renderer.getContext(), px = new Uint8Array(4), hold = target;
-  for (let k = 0; k < N; k++) { if (dead) break; for (const f of k < N - 1 ? [0, .6] : [0]) { cur = k + f; pose(); renderer.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await breathe(); } }
-  cur = hold; target = hold; pose(); renderer.render(scene, cam); onReady && onReady();
+  size(); const gl = renderer.getContext(), px = new Uint8Array(4);
+  for (let k = 0; k < N; k++) { if (dead) break; from = k; to = Math.min(N - 1, k + 1); t01 = .5; pose(); renderer.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await breathe(); }
+  from = to = want; t01 = 1; pose(); renderer.render(scene, cam); onReady && onReady();
   return {
-    set(p) { target = cl(p / (N - 1)) * (N - 1); if (Math.abs(target - cur) > 1.6) cur = target - Math.sign(target - cur) * .999; wake(); },
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener('pointermove', onPtr); mats.forEach(m => { m.map.dispose(); m.dispose(); }); scene.traverse(o => o.geometry && o.geometry.dispose()); renderer.dispose(); },
+    set(n) { want = Math.min(N - 1, Math.max(0, n)); wake(); },
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); mats.forEach(m => { m.map.dispose(); m.dispose(); }); scene.traverse(o => o.geometry && o.geometry.dispose()); renderer.dispose(); },
   };
 }

@@ -1,5 +1,9 @@
 import React, { Component, useEffect } from 'react';
 
+// Pages that change in place, so the court can turn from one to the next. Everything else
+// (home, cart, registration, sign-in, dashboards, the game) still opens with a full page load.
+const IN_PLACE = /^\/(live|leagues|standings|players|player|franchises|franchise|ladies-franchise|legacy-franchise|match|rankings|all-time-rankings|hall-of-fame|dynasty|rivalries|rivalry|draft|news|shop|tv|community|fan-zone|sponsors|360-super-cup|kruger-cup-2026|wrap-2026|gallery|privacy|more|predictor|sports-hub)(\/[^/.]+)?\/?$/;
+
 export function HardNavigationGuard() {
   useEffect(() => {
     const handleClick = (event) => {
@@ -12,6 +16,8 @@ export function HardNavigationGuard() {
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+
+      if (IN_PLACE.test(url.pathname) && IN_PLACE.test(window.location.pathname)) return;
 
       event.preventDefault();
       window.location.assign(`${url.pathname}${url.search}${url.hash}`);

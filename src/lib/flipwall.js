@@ -10,7 +10,8 @@ function rounded(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); 
 
 // One poster per title, painted once and cut across the panels
 function poster(item, img, W, H, tall) {
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true }); // kept in ordinary memory: some laptops drop large graphics-chip canvases before they are used
   const u = tall ? W / 1040 : H / 840;
   g.fillStyle = item.c2; g.fillRect(0, 0, W, H);
   let q = g.createRadialGradient(tall ? W * .5 : W * .24, tall ? H * .3 : H * .45, 0, tall ? W * .5 : W * .24, tall ? H * .3 : H * .45, tall ? H * .75 : W * .62);
@@ -70,6 +71,7 @@ export async function createFlipWall(canvas, items, { tall = false, reduced = fa
   for (let i = 0; i < items.length; i++) {
     await breathe();
     const t = new THREE.CanvasTexture(poster(items[i], imgs[i], tall ? 1040 : 2480, tall ? 1020 : 840, tall)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    renderer.initTexture(t); // copy it across now, not later
     mats.push(new THREE.MeshLambertMaterial({ map: t }));
   }
   const edgeMat = new THREE.MeshLambertMaterial({ color: '#9fc4ff' }), edgeGeo = new THREE.BoxGeometry(pw - gap, ph - gap, .06);

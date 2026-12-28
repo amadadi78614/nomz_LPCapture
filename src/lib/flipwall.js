@@ -3,15 +3,14 @@
 import * as THREE from 'three';
 
 const LIME = '#d9f24a', DISPLAY = '"Saira Condensed","Arial Narrow",sans-serif', DATA = '"Saira",sans-serif';
-const loadImg = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+const loadImg = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 
 function wrap(g, text, max) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } out.push(line); return out; }
 function rounded(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 
 // One poster per title, painted once and cut across the panels
 function poster(item, img, W, H, tall) {
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d', { willReadFrequently: true }); // kept in ordinary memory: some laptops drop large graphics-chip canvases before they are used
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const u = tall ? W / 1040 : H / 840;
   g.fillStyle = item.c2; g.fillRect(0, 0, W, H);
   let q = g.createRadialGradient(tall ? W * .5 : W * .24, tall ? H * .3 : H * .45, 0, tall ? W * .5 : W * .24, tall ? H * .3 : H * .45, tall ? H * .75 : W * .62);

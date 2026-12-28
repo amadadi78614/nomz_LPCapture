@@ -38,7 +38,8 @@ export default function PageHero() {
     let live = true, t = 0;
     setTurn({ hero: before, go: false });
     const im = new Image(); im.src = artOf(hero.view, phone);
-    const start = () => { if (!live) return; live = false; setTurn({ hero: before, go: true }); t = setTimeout(() => setTurn(null), 1000); };
+    // two frames later, so the new page has been drawn and the panels turn without a hitch
+    const start = () => { if (!live) return; live = false; requestAnimationFrame(() => requestAnimationFrame(() => setTurn((x) => x && { hero: before, go: true }))); t = setTimeout(() => setTurn(null), 1150); };
     im.decode().then(start, start); const cap = setTimeout(start, 600);
     return () => { live = false; clearTimeout(cap); clearTimeout(t); };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

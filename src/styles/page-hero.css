@@ -11,13 +11,13 @@
 .ph-title { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
   font: 800 min(13.2vw, calc(var(--ph-h) * .42), calc(92vw / (var(--n) * .46)))/.84 var(--display, 'Saira Condensed', sans-serif); text-transform: uppercase; letter-spacing: -.01em; color: #fff; text-align: center; }
 .ph-line { display: block; overflow: hidden; padding: .02em .06em .05em; white-space: nowrap; }
-.ph-line > span { display: block; text-shadow: 0 10px 50px rgba(0,0,0,.45); }
+.ph-line > span { display: block; will-change: transform; text-shadow: 0 10px 50px rgba(0,0,0,.45); }
 .ph-out > span { color: transparent; -webkit-text-stroke: 2px #d9f24a; text-shadow: none; }
 
 .ph-ball { position: absolute; width: clamp(15px, 1.7vw, 30px); aspect-ratio: 1; margin: -1vw 0 0 -1vw; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #f7ffb0, #d9f24a 48%, #93aa14); box-shadow: 0 0 34px 6px rgba(217,242,74,.5); }
 
 .ph-slats { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(6, 1fr); }
-.ph-slat { position: relative; overflow: hidden; border-inline: 1px solid rgba(255,255,255,.22); backface-visibility: hidden; }
+.ph-slat { position: relative; overflow: hidden; border-inline: 1px solid rgba(255,255,255,.22); backface-visibility: hidden; will-change: transform; }
 .ph-slice { position: absolute; top: 0; height: 100%; width: 600%; left: calc(var(--i) * -100%); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -26,7 +26,7 @@
   .ph-out > span { animation-delay: .26s; }
     .ph-ball { animation: ph-bounce 1.15s .25s both; }
 }
-@keyframes ph-turn { from { transform: perspective(900px) rotateY(0); filter: brightness(1); } to { transform: perspective(900px) rotateY(-90deg); filter: brightness(1.9); } }
+@keyframes ph-turn { from { transform: perspective(900px) rotateY(0); } to { transform: perspective(900px) rotateY(-90deg); } }
 @keyframes ph-up { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes ph-bounce { 0% { transform: translateY(-110px); opacity: 0; animation-timing-function: cubic-bezier(.5,0,.9,.5); } 12% { opacity: 1; } 40% { transform: none; animation-timing-function: cubic-bezier(.1,.5,.5,1); } 62% { transform: translateY(-38px); animation-timing-function: cubic-bezier(.5,0,.9,.5); } 82% { transform: none; animation-timing-function: cubic-bezier(.1,.5,.5,1); } 91% { transform: translateY(-9px); animation-timing-function: cubic-bezier(.5,0,.9,.5); } 100% { transform: none; } }
 

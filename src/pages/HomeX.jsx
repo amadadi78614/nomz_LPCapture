@@ -3,20 +3,12 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import FlipWall from '../components/FlipWall';
 import '../styles/home-x.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const LOGOS = ['desert-falcons', 'sonic-viboras', 'sahara-lions', 'phoenix-flames', 'rulo-apaches', 'samurai-kicksmashers', 'globo-boomerangs', 'ice-breakers', 'avalanche-aces', 'arctic-angels', 'backhand-blossoms', 'lunar-lillies', 'desert-roses', 'net-novas'];
-
-const CHAMPS = [
-  { title: 'Desert Falcons', tag: "Men's Franchise League · Season 3", line: 'First title. 14–8 in the Grand Final over Sonic Viboras.', img: '/logos/desert-falcons.webp', to: '/leagues', c1: '#c8792b', c2: '#3a1d0b' },
-  { title: 'Backhand Blossoms', tag: 'Ladies Franchise League · Season 2', line: 'First title. 7–6 over Lunar Lillies in a final that went the distance.', img: '/logos/backhand-blossoms.webp', to: '/leagues?league=ladies', c1: '#d9488f', c2: '#2a0d22' },
-  { title: 'LP Honey Badgers', tag: 'LP Legacy League · Inaugural', line: 'Champions of the first Legacy League. Cheetahs second, Rhinos third.', img: '/legacy/lp-honey-badgers.jpeg', to: '/leagues?league=legacy', c1: '#8fb021', c2: '#0e1606' },
-  { title: 'The Kruger Cup', tag: 'Padel 24 · October 2026', line: 'Uwaiz Patel & M Ashraf Arabi won the Championship final.', img: '/kruger-cup/assets/lion-hero.webp', to: '/kruger-cup-2026', c1: '#e0a24a', c2: '#20140a', cover: true },
-  { title: 'The Daisy Cup', tag: 'Ladies pairs · November 2026', line: 'Jeanetta & Marli won the first Daisy Cup.', glyph: 'daisy', to: '/wrap-2026', c1: '#f2c94c', c2: '#2b1530' },
-  { title: '3rd in SA', tag: '360 Super Cup · National', line: 'Lowveld Padel finishes third in the country. 20 matches, 10 wins, 28 points.', glyph: '3RD', to: '/360-super-cup', c1: '#2f7df6', c2: '#071535' },
-];
 
 const STATS = [
   { n: 3, suf: '', label: 'Franchise seasons played' },
@@ -95,21 +87,6 @@ export default function HomeX() {
       gsap.fromTo('.hx-s4-fill', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'none', scrollTrigger: { trigger: '.hx-s4', start: 'top 75%', end: 'center 45%', scrub: true } });
       gsap.from('.hx-s4-copy > *', { y: 40, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.hx-s4', start: 'top 70%' } });
 
-      // champions: pinned horizontal track on wide screens
-      const track = el.querySelector('.hx-track');
-      if (!mobile && track) {
-        const dist = () => track.scrollWidth - innerWidth + 64;
-        gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hx-champs', start: 'top top', end: () => '+=' + dist(), scrub: .6, pin: true, invalidateOnRefresh: true } });
-      }
-      if (mobile) gsap.utils.toArray('.hx-card').forEach(c => gsap.from(c, { y: 50, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 92%' } }));
-      else gsap.from('.hx-card', { y: 80, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: '.hx-champs', start: 'top 70%' } });
-
-      // cards tilt toward the pointer
-      if (!mobile) el.querySelectorAll('.hx-card').forEach(c => {
-        c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; gsap.to(c, { rotateY: x * 14, rotateX: -y * 14, duration: .4, ease: 'power2.out', transformPerspective: 900 }); c.style.setProperty('--gx', (x + .5) * 100 + '%'); c.style.setProperty('--gy', (y + .5) * 100 + '%'); });
-        c.addEventListener('pointerleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: .8, ease: 'elastic.out(1,.5)' }));
-      });
-
       // numbers count up
       gsap.utils.toArray('.hx-num b').forEach(b => {
         const n = +b.dataset.n, o = { v: 0 };
@@ -155,19 +132,7 @@ export default function HomeX() {
       </div>
     </section>
 
-    <section className="hx-champs" aria-labelledby="hx-champs-title">
-      <div className="hx-champs-head"><span className="hx-kicker">2026 · The year in review</span><h2 id="hx-champs-title">Five titles.<br />One national podium.</h2><Link to="/wrap-2026" className="hx-link">See the full 2026 Wrap →</Link></div>
-      <div className="hx-track">
-        {CHAMPS.map((c, i) => <Link to={c.to} className="hx-card" key={c.title} style={{ '--c1': c.c1, '--c2': c.c2 }}>
-          <div className={`hx-card-art${c.cover ? ' cover' : ''}`}>
-            {c.img && <img src={c.img} alt="" loading="lazy" />}
-            {c.glyph === 'daisy' && <svg viewBox="0 0 100 100" className="hx-daisy" aria-hidden="true">{[...Array(12)].map((_, k) => <ellipse key={k} cx="50" cy="24" rx="8" ry="22" transform={`rotate(${k * 30} 50 50)`} />)}<circle cx="50" cy="50" r="12" /></svg>}
-            {c.glyph === '3RD' && <span className="hx-glyph">3<sup>RD</sup></span>}
-          </div>
-          <div className="hx-card-body"><span className="hx-card-n">0{i + 1}</span><span className="hx-card-tag">{c.tag}</span><h3>{c.title}</h3><p>{c.line}</p></div>
-        </Link>)}
-      </div>
-    </section>
+    <FlipWall />
 
     <section className="hx-numbers" aria-label="Lowveld Padel in numbers">
       {STATS.map(s => <div className="hx-num" key={s.label}><span><b data-n={s.n}>{s.n}</b>{s.suf}</span><small>{s.label}</small></div>)}

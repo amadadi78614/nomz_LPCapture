@@ -7,7 +7,7 @@ export const SITE_URL = 'https://www.lowveldpadel.co.za';
 export const SITE_NAME = 'Lowveld Padel';
 
 export const DEFAULT_META = {
-  title: 'Lowveld Padel — Live',
+  title: 'Lowveld Padel | Padel league in Mbombela: live scores and standings',
   description: "Live scores, standings, player stats and franchise news from Mbombela's premier padel league.",
   image: '/ladies-champions-2026.webp',
 };
